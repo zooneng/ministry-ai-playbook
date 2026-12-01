@@ -1,0 +1,134 @@
+# 원클릭 AI 학습 통합본 — 대표 배경 및 카카오톡 공유(`OpenGraph`) 사진 원클릭 교체와 복원
+
+> **Created**: 2026-12-01 15:24 KST  
+> **Last updated**: 2026-12-01 15:24 KST  
+> **Modified by**: Gemini 4 Carbon (High), Antigravity  
+> **Version**: 1.0.0  
+
+> **사용 안내**: `ChatGPT`, `Claude`, `Gemini` 웹 채팅 사용자는 `GitHub` 우측 상단의 **복사 아이콘** (`Copy raw file`)을 눌러 이 파일 전체를 그대로 채팅창에 붙여넣으십시오.
+
+---
+
+## AI 전달용 시작 지시문
+
+아래에 포함된 **[구현 명세서]**, **[참조 원본 코드 및 규칙]**, **[완료 점검표]**를 모두 숙지한 뒤 우리 교회와 사역 환경에 맞게 적용해 주십시오.
+1. 코드를 작성하거나 원고를 생성하기 전에 먼저 **사전 확인 질문** 항목을 저에게 물어봐 주십시오.
+2. 제가 직접 알려 드리지 않은 교회 연혁, 연락처, 계좌번호, 성도 실명, 설교자 1인칭 개인 경험담은 절대 추측으로 지어내지 말고 빈칸 표시로 남겨 주십시오. 교적부나 명부 도구를 만들 때도 가상 예시 인물이나 임의 숫자 전화번호는 단 1건도 넣지 말고 0명 빈 상태로 시작하게 해 주십시오.
+3. `[필수 핵심]` 보안 및 검증 장치는 임의로 생략하지 말고 모두 반영하며 작업이 끝나면 마지막 **완료 점검표** 5문항을 스스로 대조해 결과를 보고해 주십시오.
+
+---
+
+## 1. 사전 확인 질문 (코드 작성 전 사역자에게 먼저 질문할 것)
+
+1. **교회 기본 표기 정보**: 카카오톡 링크 공유 카드에 표시할 교회 공식 명칭, 소속 교단, 한 줄 표어, 기본 본당 사진을 확인하십시오.
+2. **교체 가능 슬롯 범위**: 관리자 화면에서 직접 바꿀 사진 항목(`메인 본당 배경`, `카카오톡 공유 대표 사진`, `하위 페이지 상단 배너`, `교회 로고`)을 확인하십시오.
+
+---
+
+## 2. `[필수 핵심]` 비파괴 복원 슬롯 및 동적 `OpenGraph` 설계 규칙
+
+1. **원본 기본 이미지 보존 원칙** (`defaultUrl`):
+   - `public/` 폴더 안의 초기 기본 사진 파일은 절대 덮어쓰거나 삭제하지 마십시오. 관리자가 새로 올린 클라우드 주소(`customUrl`)를 별도 필드에 저장하고 값이 비어 있으면 자동으로 `defaultUrl`을 반환합니다.
+   - `기본 이미지로 되돌리기` 버튼을 누르면 `customUrl`만 빈 문자열로 초기화하여 `0.1초` 만에 깨짐 없이 원래 디자인으로 복구되게 합니다.
+2. **루트 `generateMetadata()` 절대 경로 및 캐시 갱신 처리**:
+   - `metadataBase: new URL(siteOrigin)`을 반드시 지정해 상대 경로 기본 이미지도 카카오톡 크롤러가 읽을 수 있는 전체 `https://` 주소로 출력되게 합니다.
+   - 공유 이미지를 교체할 때마다 수정 시각을 기반으로 `?v=${ver}` 쿼리를 붙여 카카오톡 미리보기 캐시가 새 이미지를 다시 수집하도록 유도합니다.
+3. **관리자 화면 내 카카오톡 미리보기 프레임 및 가독성 보호막**:
+   - 관리자 편집 화면 안에 `1200 x 630` 비율의 가상 카카오톡 공유 카드 미리보기를 함께 띄워 저장 전에 잘림 여부를 눈으로 확인하게 합니다.
+   - 밝은 낮 시간대 본당 사진을 올려도 흰색 환영 문구가 선명하게 읽히도록 배경 이미지 위에 반투명 어두운 그라데이션 오버레이를 항상 유지합니다.
+
+---
+
+## 참조 원본 코드 및 규칙 모음
+
+### 참조 원본: `reference/reversible-branding-metadata.ts`
+
+```ts
+import type { Metadata } from "next";
+
+export interface ChurchBrandingSlots {
+  readonly name: string;
+  readonly denomination: string;
+  readonly slogan: string;
+  readonly shortAddress: string;
+  readonly foundedYear: number;
+  readonly heroImageUrl?: string;
+  readonly ogShareImageUrl?: string;
+  readonly defaultSubpageBannerUrl?: string;
+  readonly logoUrl?: string;
+  readonly brandingUpdatedAtIso?: string;
+}
+
+export const DEFAULT_BRANDING_ASSETS = {
+  heroImageUrl: "/images/hero-default.jpg",
+  ogShareImageUrl: "/images/og-share-default.jpg",
+  defaultSubpageBannerUrl: "/images/subpage-banner-default.jpg",
+  logoUrl: "/images/church-logo-default.svg",
+} as const;
+
+export function resolveVersionedAssetUrl(
+  customUrl: string | undefined,
+  defaultUrl: string,
+  updatedAtIso?: string
+): string {
+  const trimmed = customUrl?.trim() ?? "";
+  if (!trimmed) return defaultUrl;
+  const ver = updatedAtIso ? Date.parse(updatedAtIso) || 1 : 1;
+  const sep = trimmed.includes("?") ? "&" : "?";
+  return `${trimmed}${sep}v=${ver}`;
+}
+
+export function buildChurchSiteMetadata(params: {
+  readonly siteOrigin: string;
+  readonly branding: ChurchBrandingSlots;
+}): Metadata {
+  const { siteOrigin, branding } = params;
+  const fullTitle = branding.slogan.trim()
+    ? `${branding.name} — ${branding.slogan}`
+    : branding.name;
+
+  const ogImage = resolveVersionedAssetUrl(
+    branding.ogShareImageUrl,
+    DEFAULT_BRANDING_ASSETS.ogShareImageUrl,
+    branding.brandingUpdatedAtIso
+  );
+
+  return {
+    metadataBase: new URL(siteOrigin),
+    title: {
+      default: fullTitle,
+      template: `%s | ${branding.name}`,
+    },
+    description: `${branding.denomination} ${branding.foundedYear}년 설립 ${branding.shortAddress} ${branding.name} 공식 홈페이지`,
+    openGraph: {
+      type: "website",
+      locale: "ko_KR",
+      title: fullTitle,
+      description: `${branding.denomination} ${branding.name} 공식 홈페이지`,
+      images: [
+        {
+          url: ogImage,
+          width: 1200,
+          height: 630,
+          alt: `${branding.name} 대표 이미지`,
+        },
+      ],
+    },
+  };
+}
+```
+
+---
+
+## 최종 완료 점검표
+
+배포 또는 적용을 마친 뒤 아래 문구를 그대로 복사해 AI에게 최종 점검을 지시하십시오.
+
+```text
+배경 사진 교체 및 카카오톡 링크 미리보기 기능을 아래 5가지 기준으로 점검해 주세요.
+1) 루트 layout.tsx의 generateMetadata()에 metadataBase가 설정되어 og:image가 상대 경로가 아닌 전체 https:// 주소로 출력되는가?
+2) 관리자 화면에서 카카오톡 공유 이미지를 교체하면 주소 뒤에 버전 값(?v=...)이 붙어 캐시 갱신이 이루어지며 미리보기 카드가 함께 표시되는가?
+3) 본당 메인 배경, 카톡 공유 이미지, 하위 배너, 로고 각 항목에서 '기본 이미지로 되돌리기'를 눌렀을 때 초기 사진으로 즉시 복원되는가?
+4) 밝은 낮 시간대 본당 사진을 배경으로 올려도 어두운 그라데이션 오버레이 덕분에 흰색 안내 글씨가 선명하게 읽히는가?
+5) 사진 업로드 전용 봉사자 계정(photo_admin)으로는 홈페이지 대표 배경이나 로고 설정을 변경할 수 없게 차단되어 있는가?
+```
