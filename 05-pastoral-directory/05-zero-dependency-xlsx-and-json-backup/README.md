@@ -13,7 +13,8 @@
 
 ---
 
-## 2. 내 AI에 바로 학습시키는 방법
+## 2. 운영체제 안내 (`Mac Native`) 및 AI 학습 방법
 
+- **운영체제 안내**: 참조 원본(`NativeOpenXmlWorkbookBuilder.swift`)은 **`macOS Native`** (`Swift` 및 내장 `zlib`) 기준입니다. **윈도우** (`Windows`) 사용자는 동일한 `OpenXML` 5시트 구조와 수식 인젝션 방어 규칙을 윈도우용 스택(`Node.js`, `Python`, `C#`)으로 변환해 달라고 지시하십시오.
 - **웹 채팅 AI** (`ChatGPT`, `Claude`, `Gemini`): 같은 폴더의 **`copy-to-ai.md`** 파일 전체를 복사해 붙여넣고 외부 패키지 없는 다중 시트 엑셀 생성기와 백업 모듈을 구현해 달라고 요청하십시오.
 - **코딩 에이전트** (`Antigravity`, `Claude Code`, `Cursor`, `Codex`): `ai-blueprint.md`, `reference/NativeOpenXmlWorkbookBuilder.swift`, `checklist.md`를 읽고 5시트 엑셀 추출기 및 원자적 백업 복원기를 구현하게 지시하십시오.

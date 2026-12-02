@@ -13,7 +13,8 @@
 
 ---
 
-## 2. 내 AI에 바로 학습시키는 방법
+## 2. 운영체제 안내 (`Mac Native`) 및 AI 학습 방법
 
+- **운영체제 안내**: 참조 원본(`VisitationAndConfidentialShield.swift`)은 **`macOS Native`** (`Swift`) 기준입니다. **윈도우** (`Windows`) 사용자는 동일한 `SQL` 전파 쿼리와 비공개 가림막 규칙을 윈도우 환경(`Electron`, `Python`, 로컬 웹앱)으로 변환해 달라고 지시하십시오.
 - **웹 채팅 AI** (`ChatGPT`, `Claude`, `Gemini`): 같은 폴더의 **`copy-to-ai.md`** 파일 전체를 복사해 붙여넣고 심방 일지와 비공개 보호 설계를 요청하십시오.
 - **코딩 에이전트** (`Antigravity`, `Claude Code`, `Cursor`, `Codex`): `ai-blueprint.md`, `reference/VisitationAndConfidentialShield.swift`, `checklist.md`를 읽고 심방 전파 및 비공개 가림막 계층을 구현하게 지시하십시오.

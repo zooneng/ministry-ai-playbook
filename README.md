@@ -1,9 +1,9 @@
 # 사역자용 AI 기능 플레이북 — Ministry AI Playbook
 
 > **Created**: 2026-11-29 23:46 KST  
-> **Last updated**: 2026-12-02 00:48 KST  
+> **Last updated**: 2026-12-02 11:12 KST  
 > **Modified by**: Gemini 4 Carbon (High), Antigravity  
-> **Version**: 2.4.0  
+> **Version**: 2.5.0  
 
 목회자, 신학생, 교육 부서 사역자, 교회 미디어 봉사자가 각자 사용하는 AI (`ChatGPT`, `Claude`, `Gemini`, `Antigravity`, `Claude Code`, `Cursor`, `Codex`)에 **필요한 사역 기능 하나만 골라 학습시키고 우리 교회와 부서 환경에 맞게 바로 적용할 수 있도록** 정리한 독립형 공개 설계 도서관입니다.
 
@@ -37,11 +37,23 @@ AGENTS.md와 01-church-website/04-korean-hwp-bulletin-parser/ 폴더를 읽고 �
 빈 Next.js 프로젝트를 새로 만든 뒤 AGENTS.md와 01-church-website/01-dual-mode-cloud-store/ 폴더를 읽고 로컬 JSON과 Supabase가 연동되는 기본 홈페이지 뼈대부터 세워 주세요.
 ```
 
-- **외부 서버 전송 없는 내 컴퓨터 전용 오프라인 성도 교적부 앱을 통째로 만들 때**:
+- **외부 서버 전송 없는 오프라인 성도 교적부 앱을 통째로 만들 때** (`Mac Native` 및 `Windows` 맞춤 지시):
+  - **맥 사용자** (`macOS`) — 참조 코드(`SwiftUI` `Mac Native`) 그대로 네이티브 맥 앱 생성:
 
 ```text
-AGENTS.md와 05-pastoral-directory/ 안의 01~06번 폴더를 순서대로 읽고 내 컴퓨터 로컬 SQLite에서만 안전하게 동작하는 오프라인 성도 교적부 및 심방 관리 앱을 만들어 주세요. 가상 예시 성도나 임의 전화번호는 단 1건도 넣지 말고 성도 0명 빈 상태로 시작하게 해 주세요.
+AGENTS.md와 05-pastoral-directory/ 안의 01~06번 폴더를 순서대로 읽고 내 맥(macOS) 로컬 SQLite에서만 안전하게 동작하는 네이티브 SwiftUI 성도 교적부 및 심방 관리 앱을 만들어 주세요. 가상 예시 성도나 임의 전화번호는 단 1건도 넣지 말고 성도 0명 빈 상태로 시작하게 해 주세요.
 ```
+
+  - **윈도우 사용자** (`Windows`) — 동일한 DB 설계와 보안 규칙을 윈도우용 앱으로 AI 자동 변환:
+
+```text
+나는 윈도우(Windows) PC를 사용합니다. AGENTS.md와 05-pastoral-directory/ 안의 01~06번 폴더를 순서대로 읽고 참조 코드(macOS Swift)에 담긴 SQLite 테이블 설계, 비공개 가림막, 돌봄 우선순위, 5시트 엑셀 추출 규칙을 윈도우 환경에서 바로 실행되는 데스크톱 앱(Electron 또는 Tauri, 로컬 웹앱)으로 변환해 만들어 주세요. 가상 예시 성도나 임의 전화번호는 단 1건도 넣지 말고 성도 0명 빈 상태로 시작하게 해 주세요.
+```
+
+### 운영체제 (`Windows`, `macOS`) 호환 한눈에 보기
+
+- **`Windows`와 `macOS` 모두 즉시 호환**: **영역 01** (교회 홈페이지 `10`개), **영역 02** (설교 및 양육 프롬프트 `7`개), **영역 04** (AI 거버넌스 `5`개), **영역 03**의 유인물 편집기 및 `SQLite` 스터디 허브(`01`, `02`, `04`번 — 단 `03-01` 중 애플 `Pages` 내보내기만 맥 전용).
+- **`Mac Native` 참조 원본 수록** (`Windows` 사용 시 AI에게 변환 지시): **영역 05** (오프라인 교적부 앱 `6`개 모듈 전체가 `SwiftUI` 및 `AppKit` 기반 맥 네이티브 코드로 작성됨) 및 **영역 03-03** (`macOS`용 `Logos` 성경 앱 브리지). 데이터베이스 구조와 업무 규칙은 운영체제와 무관하므로 윈도우 사용자는 AI에게 *"윈도우용으로 변환해 줘"* 한 문장만 덧붙이면 동일하게 구현됩니다.
 
 ---
 
@@ -87,8 +99,8 @@ AGENTS.md와 05-pastoral-directory/ 안의 01~06번 폴더를 순서대로 읽�
 | `09` | [`09-dynamic-custom-boards/`](01-church-website/09-dynamic-custom-boards/README.md) | 코딩 없이 선교부나 학사관 같은 새 게시판을 열고 잘못 올린 글을 첨부파일째 다른 게시판으로 옮기며 `JSON` 백업을 받을 때 |
 | `10` | [`10-offline-admin-guide/`](01-church-website/10-offline-admin-guide/README.md) | 유료 챗봇 API 비용 없이 관리자 화면 안에 한국어 업무 검색 도우미와 인수인계 매뉴얼을 내장할 때 |
 
-### 영역 05 — 오프라인 성도 교적부 및 심방 돌봄 앱 ([`05-pastoral-directory/`](05-pastoral-directory/README.md))
-*클라우드 구독료와 개인정보 외부 유출 걱정 없이 내 컴퓨터 로컬 `SQLite3`만으로 수백 명 규모의 교적과 심방을 운용하는 6대 핵심 모듈입니다.*
+### 영역 05 — 오프라인 성도 교적부 및 심방 돌봄 앱 ([`05-pastoral-directory/`](05-pastoral-directory/README.md)) — `Mac Native` 원본 (`Windows` 변환 지원)
+*참조 코드는 **macOS Native** (`SwiftUI`, `AppKit`, 내장 `SQLite3`) 전용으로 작성되어 맥에서 즉시 빌드되며 **윈도우 사역자** (`Windows`)도 AI에 변환 지시를 내려 동일한 로컬 교적부 앱으로 구축할 수 있는 6대 핵심 모듈입니다.*
 
 | 번호 | 기능 폴더 | 언제 이 폴더 하나를 골라 쓰는가 |
 |---|---|---|

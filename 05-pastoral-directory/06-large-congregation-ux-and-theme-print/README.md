@@ -13,7 +13,8 @@
 
 ---
 
-## 2. 내 AI에 바로 학습시키는 방법
+## 2. 운영체제 안내 (`Mac Native`) 및 AI 학습 방법
 
+- **운영체제 안내**: 참조 원본(`LargeScaleDirectoryAndThemeSupport.swift`)은 **`macOS Native`** (`SwiftUI`, `AppKit`) 전용입니다. **윈도우** (`Windows`) 사용자는 동일한 분할 및 표 전환 구조, 검색형 팝오버, 다크 모드 인쇄 흰 바탕 고정(`@media print` 등) 규칙을 윈도우용 앱으로 변환해 달라고 지시하십시오.
 - **웹 채팅 AI** (`ChatGPT`, `Claude`, `Gemini`): 같은 폴더의 **`copy-to-ai.md`** 파일 전체를 복사해 붙여넣고 수백 명 규모 교적 탐색 화면과 검색형 선택기, 테마 전환 규칙을 적용해 달라고 요청하십시오.
 - **코딩 에이전트** (`Antigravity`, `Claude Code`, `Cursor`, `Codex`): `ai-blueprint.md`, `reference/LargeScaleDirectoryAndThemeSupport.swift`, `checklist.md`를 읽고 대규모 교적 탐색 및 테마 인쇄 보호 계층을 구현하게 지시하십시오.

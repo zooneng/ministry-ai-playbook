@@ -17,7 +17,8 @@
 
 ---
 
-## 2. 내 AI에 바로 학습시키는 방법
+## 2. 운영체제 호환 및 내 AI에 학습시키는 방법
 
+- **운영체제 안내** (`Mac Native` 기준): 참조 코드의 클립보드 격리 서비스(`NSServices`)와 서재 경로는 **`macOS`용 `Logos` 데스크톱 앱** 전용입니다. **윈도우** (`Windows`)에서 `Logos`를 쓰시는 분은 AI에게 *"윈도우용 Logos 경로(`%LOCALAPPDATA%\Logos`)와 윈도우 COM API 기준으로 변환해 줘"*라고 함께 지시하십시오.
 - **웹 채팅 AI** (`ChatGPT`, `Claude`): 같은 폴더의 **`copy-to-ai.md`** 내용을 복사해 로컬 `Logos` 연동 스크립트나 `MCP` 도구 구성을 지시하십시오.
 - **코딩 에이전트** (`Antigravity`, `Claude Code`, `Cursor`): `ai-blueprint.md`, `reference/logos-readonly-bridge.py`, `checklist.md`를 읽고 로컬 `stdio` `MCP` 서버를 구성하게 지시하십시오.

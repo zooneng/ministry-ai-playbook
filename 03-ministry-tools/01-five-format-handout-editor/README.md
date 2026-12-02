@@ -13,7 +13,8 @@
 
 ---
 
-## 2. 내 AI에 바로 학습시키는 방법
+## 2. 운영체제 호환 및 내 AI에 학습시키는 방법
 
+- **운영체제 안내**: `PDF`, 한글 `HWPX`, 워드 `DOCX`, `Markdown` 4종 변환은 **`Windows`와 `macOS` 모두 동일하게 동작**하며 5종 가운데 애플 **`Pages` 변환만 `macOS` 전용**입니다. 윈도우 사용자는 `Pages`를 제외한 4종 포맷으로 생성하도록 지시하십시오.
 - **웹 채팅 AI** (`ChatGPT`, `Claude`): 같은 폴더의 **`copy-to-ai.md`** 내용을 복사해 유인물 생성기나 문서 변환 스크립트 제작을 지시하십시오.
 - **코딩 에이전트** (`Antigravity`, `Claude Code`, `Cursor`): `ai-blueprint.md`, `reference/handout-document-schema.ts`, `checklist.md`를 읽고 변환 파이프라인을 구현하게 지시하십시오.
