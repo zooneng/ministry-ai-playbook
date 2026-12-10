@@ -93,7 +93,7 @@ LOGOS_BIBLE_BOOKS: Final[Dict[int, Tuple[str, str, str]]] = {
 def connect_logos_db_readonly(db_path: Path) -> sqlite3.Connection:
     if not db_path.is_file():
         raise FileNotFoundError(f"Logos 색인 파일을 찾지 못했습니다: {db_path}")
-    uri = f"file:{urllib.parse.quote(str(db_path))}?mode=ro"
+    uri = f"{db_path.resolve().as_uri()}?mode=ro"
     conn = sqlite3.connect(uri, uri=True, timeout=3.0)
     conn.row_factory = sqlite3.Row
     return conn

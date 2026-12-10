@@ -177,8 +177,14 @@
       padding: 7px 13px; border-radius: 10px; font-size: 14px; font-weight: 700; color: var(--ink);
     }
     @media (max-width: 920px) {
-      .hero-grid, .lower-grid { grid-template-columns: 1fr; }
+      .topbar { padding: 8px 16px; flex-direction: column; align-items: flex-start; gap: 4px; font-size: 12.5px; }
+      .topbar-right { flex-wrap: wrap; gap: 10px; }
+      header { padding: 14px 16px; flex-wrap: wrap; gap: 10px; }
       nav { display: none; }
+      main { padding: 20px 16px 28px; }
+      .hero-welcome, .schedule-card { padding: 22px 20px; }
+      h1 { font-size: 28px; }
+      .hero-grid, .lower-grid, .trust-strip { grid-template-columns: 1fr; }
     }
   </style>
 </head>

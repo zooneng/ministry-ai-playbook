@@ -82,6 +82,19 @@ export function resolveVersionedAssetUrl(
   return `${trimmed}${sep}v=${ver}`;
 }
 
+export function resolveSafeSiteOrigin(rawOrigin: string | undefined): URL {
+  const trimmed = (rawOrigin ?? "").trim();
+  if (!trimmed) return new URL("http://localhost:3000");
+  const withScheme = /^https?:\/\//i.test(trimmed)
+    ? trimmed
+    : `https://${trimmed}`;
+  try {
+    return new URL(withScheme);
+  } catch {
+    return new URL("http://localhost:3000");
+  }
+}
+
 export function buildChurchSiteMetadata(params: {
   readonly siteOrigin: string;
   readonly branding: ChurchBrandingSlots;
@@ -98,7 +111,7 @@ export function buildChurchSiteMetadata(params: {
   );
 
   return {
-    metadataBase: new URL(siteOrigin),
+    metadataBase: resolveSafeSiteOrigin(siteOrigin),
     title: {
       default: fullTitle,
       template: `%s | ${branding.name}`,

@@ -349,15 +349,23 @@ public struct SearchableMemberPopoverPicker: View {
   }
 }
 
-/// 다크 모드가 켜진 상태에서도 항상 흰 종이에 검정 글씨로 출력되게 보장하는 인쇄 보호 유틸리티
+/// 다크 모드가 켜진 상태에서도 항상 흰 종이에 검정 글씨로 다중 페이지 잘림 없이 출력되게 보장하는 인쇄 보호 유틸리티
 public enum DarkModeSafePrinter {
   @MainActor
   public static func makePrintReadyTextView(attributedText: NSAttributedString, printableWidth: CGFloat) -> NSTextView {
     let textView = NSTextView(frame: NSRect(x: 0, y: 0, width: printableWidth, height: 800))
     textView.appearance = NSAppearance(named: .aqua)
     textView.drawsBackground = false
+    textView.isHorizontallyResizable = false
+    textView.isVerticallyResizable = true
+    textView.textContainer?.containerSize = NSSize(width: printableWidth, height: .greatestFiniteMagnitude)
+    textView.textContainer?.widthTracksTextView = true
     textView.textStorage?.setAttributedString(attributedText)
-    textView.sizeToFit()
+    if let tc = textView.textContainer, let lm = textView.layoutManager {
+      lm.ensureLayout(for: tc)
+      let used = lm.usedRect(for: tc)
+      textView.setFrameSize(NSSize(width: printableWidth, height: max(ceil(used.height) + 24, 100)))
+    }
     return textView
   }
 }

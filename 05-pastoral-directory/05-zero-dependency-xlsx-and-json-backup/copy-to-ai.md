@@ -90,20 +90,24 @@ private extension Data {
 }
 
 public enum NativeOpenXmlWorkbookBuilder {
-  /// 스프레드시트 수식 인젝션(=, +, -, @ 시작 문자열) 무력화
+  /// 스프레드시트 수식 인젝션(=, +, -, @ 및 선행 탭/개행 우회 문자열) 무력화
   public static func neutralizeFormulaPrefix(_ raw: String) -> String {
     guard let first = raw.first else { return raw }
-    if first == "=" || first == "+" || first == "-" || first == "@" {
+    let triggers: Set<Character> = ["=", "+", "-", "@"]
+    if triggers.contains(first) {
+      return "'" + raw
+    }
+    let trimmed = raw.drop(while: { $0 == "\t" || $0 == "\r" || $0 == "\n" || $0 == " " })
+    if let firstNonWS = trimmed.first, triggers.contains(firstNonWS) {
       return "'" + raw
     }
     return raw
   }
 
-  private static func escapeXML(_ raw: String) -> String {
-    let safe = neutralizeFormulaPrefix(raw)
+  private static func escapeXMLRaw(_ raw: String) -> String {
     var out = ""
-    out.reserveCapacity(safe.count)
-    for scalar in safe.unicodeScalars {
+    out.reserveCapacity(raw.count)
+    for scalar in raw.unicodeScalars {
       let v = scalar.value
       guard v == 0x09 || v == 0x0A || v == 0x0D || v >= 0x20 else { continue }
       switch scalar {
@@ -116,6 +120,40 @@ public enum NativeOpenXmlWorkbookBuilder {
       }
     }
     return out
+  }
+
+  private static func escapeCellXML(_ raw: String) -> String {
+    escapeXMLRaw(neutralizeFormulaPrefix(raw))
+  }
+
+  /// OOXML 워크시트 탭 이름 규격 준수: 금지 문자(\ / ? * [ ] :), 선후행 작은따옴표, 빈 문자열, 31자 초과 및 중복 이름 정규화
+  public static func sanitizeWorksheetNames(_ rawNames: [String]) -> [String] {
+    let forbidden: Set<Character> = ["\\", "/", "?", "*", "[", "]", ":"]
+    var usedLower = Set<String>()
+    var result: [String] = []
+
+    for (idx, raw) in rawNames.enumerated() {
+      let mapped = String(raw.map { forbidden.contains($0) ? " " : $0 })
+      var cleaned = mapped
+        .trimmingCharacters(in: .whitespacesAndNewlines)
+        .trimmingCharacters(in: CharacterSet(charactersIn: "'"))
+        .trimmingCharacters(in: .whitespacesAndNewlines)
+      if cleaned.isEmpty { cleaned = "Sheet\(idx + 1)" }
+
+      var candidate = String(cleaned.prefix(31)).trimmingCharacters(in: CharacterSet(charactersIn: "'"))
+      if candidate.isEmpty { candidate = "Sheet\(idx + 1)" }
+
+      var suffixNum = 2
+      while usedLower.contains(candidate.lowercased()) {
+        let suffix = "_\(suffixNum)"
+        let stem = String(cleaned.prefix(max(1, 31 - suffix.count))).trimmingCharacters(in: CharacterSet(charactersIn: "'"))
+        candidate = (stem.isEmpty ? "Sheet" : stem) + suffix
+        suffixNum += 1
+      }
+      usedLower.insert(candidate.lowercased())
+      result.append(candidate)
+    }
+    return result
   }
 
   private static func visualWidth(_ text: String) -> Double {
@@ -270,9 +308,9 @@ public enum NativeOpenXmlWorkbookBuilder {
     """
     entries.append(("_rels/.rels", Data(rootRels.utf8)))
 
-    let wbSheets = effective.enumerated().map { idx, s in
-      let safeName = String(s.name.replacingOccurrences(of: "/", with: " ").prefix(31))
-      return "    <sheet name=\"\(escapeXML(safeName))\" sheetId=\"\(idx + 1)\" r:id=\"rId\(idx + 1)\"/>"
+    let safeSheetNames = sanitizeWorksheetNames(effective.map(\.name))
+    let wbSheets = safeSheetNames.enumerated().map { idx, safeName in
+      "    <sheet name=\"\(escapeXMLRaw(safeName))\" sheetId=\"\(idx + 1)\" r:id=\"rId\(idx + 1)\"/>"
     }.joined(separator: "\n")
 
     let wbXML = """
@@ -304,8 +342,9 @@ public enum NativeOpenXmlWorkbookBuilder {
   }
 
   private static func worksheetXML(_ sheet: WorkbookSheet, isFirst: Bool) -> String {
-    let colCount = max(sheet.headers.count, 1)
-    let widths: [Int] = sheet.headers.enumerated().map { colIdx, header in
+    let effectiveHeaders = sheet.headers.isEmpty ? ["항목"] : sheet.headers
+    let colCount = effectiveHeaders.count
+    let widths: [Int] = effectiveHeaders.enumerated().map { colIdx, header in
       var maxW = visualWidth(header) + 4.0
       for row in sheet.rows where colIdx < row.count {
         if case .text(let s) = row[colIdx] { maxW = max(maxW, visualWidth(s) + 3.0) }
@@ -315,19 +354,19 @@ public enum NativeOpenXmlWorkbookBuilder {
     let colsXML = widths.enumerated().map { idx, w in
       "<col min=\"\(idx + 1)\" max=\"\(idx + 1)\" width=\"\(w)\" customWidth=\"1\"/>"
     }.joined()
-    let headerCells = sheet.headers.enumerated().map { idx, h in
-      "<c r=\"\(columnLetter(idx + 1))1\" t=\"inlineStr\"><is><t xml:space=\"preserve\">\(escapeXML(h))</t></is></c>"
+    let headerCells = effectiveHeaders.enumerated().map { idx, h in
+      "<c r=\"\(columnLetter(idx + 1))1\" t=\"inlineStr\"><is><t xml:space=\"preserve\">\(escapeCellXML(h))</t></is></c>"
     }.joined()
 
     let bodyRows = sheet.rows.enumerated().map { rIdx, row -> String in
       let rowNum = rIdx + 2
-      let cells = (0..<sheet.headers.count).map { cIdx -> String in
+      let cells = (0..<colCount).map { cIdx -> String in
         let ref = "\(columnLetter(cIdx + 1))\(rowNum)"
         let cell = cIdx < row.count ? row[cIdx] : .empty
         switch cell {
         case .empty: return "<c r=\"\(ref)\" t=\"inlineStr\"><is><t></t></is></c>"
         case .integer(let n): return "<c r=\"\(ref)\" t=\"n\"><v>\(n)</v></c>"
-        case .text(let s): return "<c r=\"\(ref)\" t=\"inlineStr\"><is><t xml:space=\"preserve\">\(escapeXML(s))</t></is></c>"
+        case .text(let s): return "<c r=\"\(ref)\" t=\"inlineStr\"><is><t xml:space=\"preserve\">\(escapeCellXML(s))</t></is></c>"
         }
       }.joined()
       return "<row r=\"\(rowNum)\">\(cells)</row>"

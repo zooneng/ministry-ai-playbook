@@ -51,13 +51,14 @@ export async function createSupabaseSignedUploadUrl(params: {
   if (!ALLOWED_BUCKETS.has(params.folder)) {
     throw new Error("허용되지 않은 업로드 대상 폴더입니다.");
   }
+  const dotIdx = params.storedName.lastIndexOf(".");
+  const ext = dotIdx > 0 ? params.storedName.slice(dotIdx).toLowerCase() : "";
   const objectPath = `${params.folder}/${params.storedName}`;
   if (
+    !ext ||
     !SAFE_OBJECT_PATH_RE.test(objectPath) ||
     objectPath.includes("..") ||
-    BLOCKED_ACTIVE_WEB_EXTENSIONS.has(
-      params.storedName.slice(params.storedName.lastIndexOf(".")).toLowerCase()
-    )
+    BLOCKED_ACTIVE_WEB_EXTENSIONS.has(ext)
   ) {
     throw new Error("안전하지 않은 파일 경로 또는 금지된 웹 실행 확장자입니다.");
   }
@@ -96,8 +97,18 @@ export async function createSupabaseSignedUploadUrl(params: {
 
 export async function readUploadedObjectMagicHead(
   publicUrl: string,
-  maxBytes: number = 64
+  maxBytes: number = 64,
+  expectedPublicUrlPrefix?: string
 ): Promise<Buffer> {
+  if (!/^https?:\/\//i.test(publicUrl)) {
+    throw new Error("유효하지 않은 스토리지 URL 형식입니다.");
+  }
+  if (
+    expectedPublicUrlPrefix &&
+    !publicUrl.startsWith(expectedPublicUrlPrefix)
+  ) {
+    throw new Error("허용되지 않은 외부 스토리지 호스트 요청이 차단되었습니다.");
+  }
   const endByte = Math.max(15, maxBytes - 1);
   const res = await fetch(publicUrl, {
     method: "GET",

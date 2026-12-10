@@ -43,7 +43,7 @@ export function validateCustomBoardSlug(
   existingSlugs: ReadonlySet<string>
 ): { readonly ok: boolean; readonly slug: string; readonly error?: string } {
   const slug = rawSlug.trim().toLowerCase();
-  if (!/^[a-z0-9-]{2,32}$/.test(slug)) {
+  if (!/^[a-z0-9](?:[a-z0-9-]{0,30}[a-z0-9])$/.test(slug)) {
     return {
       ok: false,
       slug,
@@ -110,7 +110,11 @@ export function isValidBackupEnvelope(
   return (
     rec.schemaVersion === 1 &&
     typeof rec.exportedAtIso === "string" &&
-    Boolean(rec.siteContent && typeof rec.siteContent === "object") &&
+    Boolean(
+      rec.siteContent &&
+        typeof rec.siteContent === "object" &&
+        !Array.isArray(rec.siteContent)
+    ) &&
     Array.isArray(rec.customBoards)
   );
 }

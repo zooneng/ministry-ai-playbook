@@ -130,6 +130,7 @@ public enum CarePriorityQueueEngine {
     comps.year = y
     comps.month = m
     comps.day = d
+    guard comps.isValidDate else { return nil }
     return comps.date
   }
 

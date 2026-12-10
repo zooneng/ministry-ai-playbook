@@ -291,7 +291,7 @@ export function verifySessionTokenRole(
 
   const parts = token.split(".");
   if (parts.length !== 6 || parts[0] !== "v2") {
-    return isAuthRequired() ? null : "site_admin";
+    return null;
   }
 
   const rawRole = parts[1];

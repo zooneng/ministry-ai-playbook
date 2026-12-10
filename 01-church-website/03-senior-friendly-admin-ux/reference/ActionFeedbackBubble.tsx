@@ -54,23 +54,29 @@ export function useActionAnchorTracking(): void {
 export interface ActionFeedbackBubbleProps {
   readonly text: string;
   readonly tone: "success" | "error";
+  readonly triggerKey?: number;
 }
 
 export function ActionFeedbackBubble({
   text,
   tone,
+  triggerKey,
 }: ActionFeedbackBubbleProps) {
-  const [anchor] = useState<ClickAnchor | null>(() => lastClickAnchor);
+  const [anchor, setAnchor] = useState<ClickAnchor | null>(() => lastClickAnchor);
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    lastClickAnchor = null;
+    if (lastClickAnchor) {
+      setAnchor(lastClickAnchor);
+      lastClickAnchor = null;
+    }
+    setVisible(true);
     const timer = window.setTimeout(
       () => setVisible(false),
       tone === "error" ? 9000 : 4500
     );
     return () => window.clearTimeout(timer);
-  }, [tone]);
+  }, [text, tone, triggerKey]);
 
   if (!anchor || !visible || typeof document === "undefined") return null;
 

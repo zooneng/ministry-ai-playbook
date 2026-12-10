@@ -101,10 +101,53 @@ export const DEFAULT_A4_MINISTRY_STYLE: DocumentStyleTokens = {
   blockGapMm: 3.5,
 };
 
+const ALLOWED_INLINE_TAGS = new Set([
+  "b",
+  "strong",
+  "i",
+  "em",
+  "u",
+  "s",
+  "code",
+  "mark",
+  "sub",
+  "sup",
+  "br",
+  "span",
+  "bdi",
+  "a",
+]);
+
 export function sanitizeAllowedInlineHtml(rawHtml: string): string {
-  return rawHtml
-    .replace(/<(?:script|iframe|object|embed|style|link|meta)\b[\s\S]*?>[\s\S]*?<\/(?:script|iframe|object|embed|style)>/gi, "")
-    .replace(/<(?:script|iframe|object|embed|style|link|meta)\b[^>]*\/?>/gi, "")
-    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
-    .replace(/(?:href|src)\s*=\s*["']\s*(?:javascript:|data:text\/html)[^"']*["']/gi, "");
+  const withoutDangerousContainers = rawHtml.replace(
+    /<(script|iframe|object|embed|style|svg|math|form)\b[\s\S]*?<\/\1>/gi,
+    ""
+  );
+
+  return withoutDangerousContainers.replace(
+    /<(\/?)([a-zA-Z0-9-]+)([^>]*)>/g,
+    (_, slash: string, rawTag: string, rawAttrs: string) => {
+      const tag = rawTag.toLowerCase();
+      if (!ALLOWED_INLINE_TAGS.has(tag)) return "";
+      if (slash) return tag === "br" ? "" : `</${tag}>`;
+      if (tag === "br") return "<br />";
+
+      const safeAttrs: string[] = [];
+      if (tag === "span" || tag === "bdi") {
+        const classMatch = /\bclass\s*=\s*["']([A-Za-z0-9 _-]+)["']/i.exec(rawAttrs);
+        if (classMatch) safeAttrs.push(`class="${classMatch[1]}"`);
+        const langMatch = /\blang\s*=\s*["']([A-Za-z-]+)["']/i.exec(rawAttrs);
+        if (langMatch) safeAttrs.push(`lang="${langMatch[1]}"`);
+        const dirMatch = /\bdir\s*=\s*["'](ltr|rtl|auto)["']/i.exec(rawAttrs);
+        if (dirMatch) safeAttrs.push(`dir="${dirMatch[1].toLowerCase()}"`);
+      } else if (tag === "a") {
+        const hrefMatch = /\bhref\s*=\s*["']([^"']+)["']/i.exec(rawAttrs);
+        const rawHref = (hrefMatch?.[1] ?? "").trim();
+        if (/^(?:https?:\/\/|mailto:|\/(?!\/))/i.test(rawHref) && !/[\s<>]/.test(rawHref)) {
+          safeAttrs.push(`href="${rawHref}"`, 'rel="noopener noreferrer"');
+        }
+      }
+      return safeAttrs.length > 0 ? `<${tag} ${safeAttrs.join(" ")}>` : `<${tag}>`;
+    }
+  );
 }

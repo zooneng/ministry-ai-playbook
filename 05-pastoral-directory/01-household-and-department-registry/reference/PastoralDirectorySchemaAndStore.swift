@@ -292,6 +292,11 @@ public final class PastoralDirectoryStore {
     let b = birthDate.split(separator: "-").compactMap { Int($0) }
     let r = referenceDate.split(separator: "-").compactMap { Int($0) }
     guard b.count == 3, r.count == 3 else { return nil }
+    var cal = Calendar(identifier: .gregorian)
+    cal.timeZone = TimeZone(secondsFromGMT: 0) ?? .current
+    let bComps = DateComponents(calendar: cal, timeZone: cal.timeZone, year: b[0], month: b[1], day: b[2])
+    let rComps = DateComponents(calendar: cal, timeZone: cal.timeZone, year: r[0], month: r[1], day: r[2])
+    guard bComps.isValidDate, rComps.isValidDate else { return nil }
     var age = r[0] - b[0]
     if r[1] < b[1] || (r[1] == b[1] && r[2] < b[2]) { age -= 1 }
     return (0..<130).contains(age) ? age : nil

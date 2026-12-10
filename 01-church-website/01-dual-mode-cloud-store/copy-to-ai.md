@@ -279,6 +279,7 @@ alter table public.app_kv_store force row level security;
 revoke all on table public.app_kv_store from public, anon;
 grant select, insert, update, delete on table public.app_kv_store to authenticated, service_role;
 
+drop policy if exists "Church server read kv" on public.app_kv_store;
 create policy "Church server read kv"
 on public.app_kv_store
 for select
@@ -287,6 +288,7 @@ using (
   coalesce(((select auth.jwt()) -> 'app_metadata' ->> 'is_church_server')::boolean, false) = true
 );
 
+drop policy if exists "Church server insert kv" on public.app_kv_store;
 create policy "Church server insert kv"
 on public.app_kv_store
 for insert
@@ -295,6 +297,7 @@ with check (
   coalesce(((select auth.jwt()) -> 'app_metadata' ->> 'is_church_server')::boolean, false) = true
 );
 
+drop policy if exists "Church server update kv" on public.app_kv_store;
 create policy "Church server update kv"
 on public.app_kv_store
 for update
@@ -306,6 +309,7 @@ with check (
   coalesce(((select auth.jwt()) -> 'app_metadata' ->> 'is_church_server')::boolean, false) = true
 );
 
+drop policy if exists "Church server delete kv" on public.app_kv_store;
 create policy "Church server delete kv"
 on public.app_kv_store
 for delete
@@ -321,6 +325,7 @@ values ('church-uploads', 'church-uploads', true, 52428800)
 on conflict (id) do update
 set public = true, file_size_limit = 52428800;
 
+drop policy if exists "Church server select uploads" on storage.objects;
 create policy "Church server select uploads"
 on storage.objects
 for select
@@ -330,6 +335,7 @@ using (
   and coalesce(((select auth.jwt()) -> 'app_metadata' ->> 'is_church_server')::boolean, false) = true
 );
 
+drop policy if exists "Church server insert uploads" on storage.objects;
 create policy "Church server insert uploads"
 on storage.objects
 for insert
@@ -339,6 +345,7 @@ with check (
   and coalesce(((select auth.jwt()) -> 'app_metadata' ->> 'is_church_server')::boolean, false) = true
 );
 
+drop policy if exists "Church server update uploads" on storage.objects;
 create policy "Church server update uploads"
 on storage.objects
 for update
@@ -352,6 +359,7 @@ with check (
   and coalesce(((select auth.jwt()) -> 'app_metadata' ->> 'is_church_server')::boolean, false) = true
 );
 
+drop policy if exists "Church server delete uploads" on storage.objects;
 create policy "Church server delete uploads"
 on storage.objects
 for delete

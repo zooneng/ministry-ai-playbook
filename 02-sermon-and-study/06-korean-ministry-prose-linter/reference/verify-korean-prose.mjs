@@ -8,6 +8,9 @@
 import fs from "node:fs";
 import path from "node:path";
 
+const TARGET_EXTS = new Set([".md", ".txt", ".html"]);
+const SKIP_DIRS = new Set([".git", "node_modules", "__pycache__", ".next", "dist"]);
+
 function maskCodeSpans(raw) {
   let masked = raw.replace(
     /^([ \t]*)(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\2[ \t]*$/gm,
@@ -58,35 +61,60 @@ function findBoldParen(line) {
   return hits;
 }
 
+function collectTargetFiles(entryPath) {
+  const st = fs.statSync(entryPath);
+  if (st.isFile()) return [entryPath];
+  const out = [];
+  const stack = [entryPath];
+  while (stack.length > 0) {
+    const dir = stack.pop();
+    for (const dirent of fs.readdirSync(dir, { withFileTypes: true })) {
+      if (dirent.name.startsWith(".") || dirent.isSymbolicLink()) continue;
+      const child = path.join(dir, dirent.name);
+      if (dirent.isDirectory()) {
+        if (!SKIP_DIRS.has(dirent.name)) stack.push(child);
+      } else if (dirent.isFile() && TARGET_EXTS.has(path.extname(dirent.name).toLowerCase())) {
+        out.push(child);
+      }
+    }
+  }
+  return out.sort();
+}
+
 const targetArg = process.argv[2];
 if (!targetArg) {
-  console.error("사용법: node verify-korean-prose.mjs <파일경로>");
+  console.error("사용법: node verify-korean-prose.mjs <점검할_파일_또는_폴더>");
   process.exit(2);
 }
 
 const fullPath = path.resolve(targetArg);
-const raw = fs.readFileSync(fullPath, "utf8");
-const masked = maskCodeSpans(raw);
-const lines = masked.split(/\r?\n/);
+const files = collectTargetFiles(fullPath);
 
 let issueCount = 0;
-lines.forEach((line, idx) => {
-  for (const chk of CHECKS) {
-    chk.regex.lastIndex = 0;
-    let m;
-    while ((m = chk.regex.exec(line)) !== null) {
-      issueCount += 1;
-      console.log(`[${idx + 1}행] ${chk.desc}: "${m[0].trim()}"`);
+for (const filePath of files) {
+  const label = files.length > 1 ? `${path.relative(fullPath, filePath)}:` : "";
+  const raw = fs.readFileSync(filePath, "utf8");
+  const masked = maskCodeSpans(raw);
+  const lines = masked.split(/\r?\n/);
+
+  lines.forEach((line, idx) => {
+    for (const chk of CHECKS) {
+      chk.regex.lastIndex = 0;
+      let m;
+      while ((m = chk.regex.exec(line)) !== null) {
+        issueCount += 1;
+        console.log(`[${label}${idx + 1}행] ${chk.desc}: "${m[0].trim()}"`);
+      }
     }
-  }
-  for (const bp of findBoldParen(line)) {
-    issueCount += 1;
-    console.log(`[${idx + 1}행] 굵은 글씨 내부 괄호 포함 오류: ${bp}`);
-  }
-});
+    for (const bp of findBoldParen(line)) {
+      issueCount += 1;
+      console.log(`[${label}${idx + 1}행] 굵은 글씨 내부 괄호 포함 오류: ${bp}`);
+    }
+  });
+}
 
 if (issueCount === 0) {
-  console.log("문체 점검 통과: 발견된 번역투나 부호 오류가 없습니다.");
+  console.log(`문체 점검 통과 (${files.length}개 파일): 발견된 번역투나 부호 오류가 없습니다.`);
 } else {
   console.log(`총 ${issueCount}건의 교정 권장 지점을 찾았습니다.`);
   process.exit(1);

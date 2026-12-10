@@ -53,13 +53,19 @@ function cleanExtractedLine(raw: string): string {
   return stripPrivateUseGlyphs(raw).replace(/[ \t]+/g, " ").trim();
 }
 
+function safeFromCodePoint(cp: number): string {
+  return Number.isInteger(cp) && cp >= 0 && cp <= 0x10ffff
+    ? String.fromCodePoint(cp)
+    : "";
+}
+
 function decodeXmlEntities(input: string): string {
   return input
     .replace(/&#x([0-9a-fA-F]+);/g, (_, hex: string) =>
-      String.fromCodePoint(parseInt(hex, 16))
+      safeFromCodePoint(parseInt(hex, 16))
     )
     .replace(/&#([0-9]+);/g, (_, dec: string) =>
-      String.fromCodePoint(parseInt(dec, 10))
+      safeFromCodePoint(parseInt(dec, 10))
     )
     .replace(/&nbsp;/g, " ")
     .replace(/&quot;/g, '"')
@@ -554,24 +560,38 @@ export function extractKoreanBulletinLines(
   fileName: string,
   options?: { readonly maskPhoneNumbers?: boolean }
 ): ParsedBulletinDraft {
-  const ext = fileName.slice(fileName.lastIndexOf(".")).toLowerCase();
+  const dotIdx = fileName.lastIndexOf(".");
+  const ext = dotIdx >= 0 ? fileName.slice(dotIdx).toLowerCase() : "";
   let format: "hwp" | "hwpx" | "docx" | "txt" = "txt";
-  let rawLines: readonly string[] = [];
+  let extractedRaw: readonly string[] = [];
+
+  if (
+    buf.length >= 17 &&
+    buf.subarray(0, 17).toString("ascii") === "HWP Document File"
+  ) {
+    throw new Error(
+      "구형 한글(HWP 3.0) 문서입니다. 한글 프로그램에서 최신 HWP(5.0) 또는 HWPX로 다시 저장한 뒤 올려 주세요."
+    );
+  }
 
   if (startsWith(buf, OLE_MAGIC)) {
     format = "hwp";
-    rawLines = extractTextFromHwp5Ole(buf);
+    extractedRaw = extractTextFromHwp5Ole(buf);
   } else if (startsWith(buf, ZIP_LOCAL_MAGIC)) {
     const res = extractTextFromZipContainer(buf, ext);
     format = res.format;
-    rawLines = res.lines;
+    extractedRaw = res.lines;
   } else {
-    rawLines = buf
+    extractedRaw = buf
       .toString("utf8")
       .split(/\r?\n/)
       .map(cleanExtractedLine)
       .filter(Boolean);
   }
+
+  const rawLines = extractedRaw.map((ln) =>
+    redactBulletinPersonalData(ln, options)
+  );
 
   const worshipOrder: string[] = [];
   const churchNews: string[] = [];
@@ -580,8 +600,8 @@ export function extractKoreanBulletinLines(
 
   let currentBucket: "worship" | "news" | "schedule" | "celebration" = "worship";
 
-  for (const line of rawLines) {
-    const compact = line.replace(/\s+/g, "");
+  for (const safeLine of rawLines) {
+    const compact = safeLine.replace(/\s+/g, "");
     if (/^(교회소식|알림|광고|주간소식)$/.test(compact)) {
       currentBucket = "news";
       continue;
@@ -595,12 +615,15 @@ export function extractKoreanBulletinLines(
       continue;
     }
 
-    if (currentBucket === "celebration" && DATE_LINE_RE.test(line) && !/생일|결혼|출산|장례|입원/.test(line)) {
-      churchSchedule.push(line);
+    if (
+      currentBucket === "celebration" &&
+      DATE_LINE_RE.test(safeLine) &&
+      !/생일|결혼|출산|장례|입원/.test(safeLine)
+    ) {
+      churchSchedule.push(safeLine);
       continue;
     }
 
-    const safeLine = redactBulletinPersonalData(line, options);
     if (currentBucket === "worship") worshipOrder.push(safeLine);
     else if (currentBucket === "news") churchNews.push(safeLine);
     else if (currentBucket === "schedule") churchSchedule.push(safeLine);

@@ -86,6 +86,8 @@ html, body {
 }
 .tr {
   font-family: "Helvetica Neue", "Segoe UI", "Arial", sans-serif !important;
+  direction: ltr;
+  unicode-bidi: isolate;
 }
 .keep-together {
   break-inside: avoid;
@@ -128,14 +130,14 @@ INSTANT_EDIT_TOOLBAR_HTML = """
 def format_hebrew(script_text: str, translit: str) -> str:
     safe_script = html_mod.escape(script_text, quote=True)
     safe_tr = html_mod.escape(translit, quote=True)
-    return f'<bdi class="hb" lang="he" dir="rtl">{safe_script}</bdi> <span class="tr">[{safe_tr}]</span>'
+    return f'<bdi class="hb" lang="he" dir="rtl">{safe_script}</bdi>&lrm; <span class="tr" dir="ltr">[{safe_tr}]</span>'
 
 
 def format_greek(script_text: str, translit: str) -> str:
     cleaned = re.sub(r"[⸀⸁⸂⸃⸄⸅]", "", script_text).strip()
     safe_script = html_mod.escape(cleaned, quote=True)
     safe_tr = html_mod.escape(translit, quote=True)
-    return f'<span class="gk" lang="el">{safe_script}</span> <span class="tr">[{safe_tr}]</span>'
+    return f'<span class="gk" lang="el">{safe_script}</span> <span class="tr" dir="ltr">[{safe_tr}]</span>'
 
 
 def build_editable_companion_html(title: str, body_html: str) -> str:

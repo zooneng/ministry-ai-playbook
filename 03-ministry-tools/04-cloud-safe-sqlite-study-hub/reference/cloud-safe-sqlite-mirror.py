@@ -9,21 +9,32 @@ from __future__ import annotations
 
 import json
 import os
-import pwd
 import sqlite3
-import urllib.parse
+import sys
 from pathlib import Path
 from typing import Any, Dict, List
 
 
-def resolve_real_home() -> Path:
-    return Path(pwd.getpwuid(os.getuid()).pw_dir)
+def resolve_local_app_data_dir(app_folder_name: str) -> Path:
+    if sys.platform == "win32":
+        local_app_data = os.environ.get("LOCALAPPDATA", "").strip()
+        base = Path(local_app_data) if local_app_data else (Path.home() / "AppData" / "Local")
+        return base / app_folder_name
+    if sys.platform == "darwin":
+        try:
+            import pwd  # type: ignore[import-not-found]
+            real_home = Path(pwd.getpwuid(os.getuid()).pw_dir)
+        except Exception:
+            real_home = Path.home()
+        return real_home / "Library" / "Application Support" / app_folder_name
+    xdg = os.environ.get("XDG_DATA_HOME", "").strip()
+    return (Path(xdg) if xdg else (Path.home() / ".local" / "share")) / app_folder_name
 
 
 def open_readonly_corpus_db(corpus_path: Path) -> sqlite3.Connection:
     if not corpus_path.is_file():
         raise FileNotFoundError(f"원본 색인 파일을 찾을 수 없습니다: {corpus_path}")
-    uri = f"file:{urllib.parse.quote(str(corpus_path))}?mode=ro"
+    uri = f"{corpus_path.resolve().as_uri()}?mode=ro"
     conn = sqlite3.connect(uri, uri=True, timeout=5.0)
     conn.execute("PRAGMA mmap_size = 268435456;")  # 256 MB
     conn.row_factory = sqlite3.Row
@@ -31,7 +42,7 @@ def open_readonly_corpus_db(corpus_path: Path) -> sqlite3.Connection:
 
 
 def open_local_user_hub_db(app_folder_name: str = "MinistryStudyHub") -> sqlite3.Connection:
-    db_dir = resolve_real_home() / "Library/Application Support" / app_folder_name
+    db_dir = resolve_local_app_data_dir(app_folder_name)
     db_dir.mkdir(parents=True, exist_ok=True)
     db_path = db_dir / "hub.sqlite"
 

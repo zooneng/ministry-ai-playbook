@@ -13,7 +13,7 @@
 
 ## 입문 안내 및 에이전트 라우터
 
-- 처음 오신 목사님 1분 안내서: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/00-처음오신-목사님-안내.md
+- 처음 오신 목사님 1분 안내서: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/00-%EC%B2%98%EC%9D%8C%EC%98%A4%EC%8B%A0-%EB%AA%A9%EC%82%AC%EB%8B%98-%EC%95%88%EB%82%B4.md
 - 전체 카탈로그 메인 표지 (`README.md`): https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/README.md
 - 코딩 에이전트 구현 수칙 (`AGENTS.md`): https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/AGENTS.md
 

@@ -446,8 +446,14 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
       padding: 7px 13px; border-radius: 10px; font-size: 14px; font-weight: 700; color: var(--ink);
     }
     @media (max-width: 920px) {
-      .hero-grid, .lower-grid { grid-template-columns: 1fr; }
+      .topbar { padding: 8px 16px; flex-direction: column; align-items: flex-start; gap: 4px; font-size: 12.5px; }
+      .topbar-right { flex-wrap: wrap; gap: 10px; }
+      header { padding: 14px 16px; flex-wrap: wrap; gap: 10px; }
       nav { display: none; }
+      main { padding: 20px 16px 28px; }
+      .hero-welcome, .schedule-card { padding: 22px 20px; }
+      h1 { font-size: 28px; }
+      .hero-grid, .lower-grid, .trust-strip { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -704,6 +710,13 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
     .guide-row span { color: var(--muted); }
     .guide-row strong { color: var(--ink); }
     @media (max-width: 900px) {
+      header { padding: 16px 18px; flex-wrap: wrap; gap: 8px; }
+      .logo { flex-wrap: wrap; font-size: 17px; }
+      nav { display: none; }
+      main { padding: 24px 18px 28px; }
+      h1 { font-size: 28px; }
+      .promise-section, .panel { padding: 20px 18px; }
+      .panel-actions, .guide-row { flex-wrap: wrap; gap: 6px; }
       .steps, .bottom-pair { grid-template-columns: 1fr; }
     }
   </style>
@@ -920,7 +933,15 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
     .track-card p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
     .track-foot { font-size: 13px; font-weight: 700; color: var(--ink); background: #F1F5F9; padding: 7px 12px; border-radius: 8px; display: inline-block; }
     @media (max-width: 920px) {
-      .hero-wrap, .track-grid { grid-template-columns: 1fr; }
+      header { padding: 16px 18px; flex-wrap: wrap; gap: 10px; }
+      .brand { flex-wrap: wrap; font-size: 18px; }
+      nav { display: none; }
+      .hero-wrap { grid-template-columns: 1fr; padding: 24px 18px 10px; }
+      h1 { font-size: 30px; }
+      .hero-btns { flex-wrap: wrap; }
+      .light-zone { padding: 24px 18px 28px; }
+      .zone-bar { flex-direction: column; gap: 4px; }
+      .track-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1130,6 +1151,22 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
     .doc-pill {
       font-size: 12px; color: var(--burgundy); border: 1px solid #E4C6B8;
       padding: 2px 8px; border-radius: 3px; font-weight: 700;
+    }
+    @media (max-width: 920px) {
+      .masthead { padding: 16px 16px 0; }
+      .mast-top { flex-direction: column; align-items: flex-start; gap: 4px; font-size: 12px; }
+      .mast-title { font-size: 26px; }
+      .double-nav { flex-wrap: wrap; gap: 12px 18px; font-size: 14px; padding: 10px 8px; }
+      main { padding: 18px 16px 28px; }
+      .epigraph { flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 16px; }
+      .epigraph-ref { white-space: normal; }
+      .editorial-grid { grid-template-columns: 1fr; }
+      .lead-article, .liturgy-box, .archive-box { padding: 20px 18px; }
+      .lead-article h1 { font-size: 24px; }
+      .archive-head { flex-direction: column; gap: 4px; }
+      table, tbody, tr, td { display: block; width: 100% !important; text-align: left !important; }
+      td { border-bottom: none; padding: 4px 0; }
+      tr { border-bottom: 1px solid #ECE7DC; padding: 8px 0; }
     }
   </style>
 </head>
@@ -1347,7 +1384,14 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
     .info-lines { display: grid; gap: 7px; margin-top: 10px; font-size: 14px; color: var(--muted); }
     .info-lines strong { color: var(--ink); }
     @media (max-width: 920px) {
-      .bento-top, .bento-bottom { grid-template-columns: 1fr; }
+      body { padding: 14px 14px 26px; }
+      .pill-nav { border-radius: 20px; padding: 12px 16px; flex-wrap: wrap; gap: 8px; }
+      .brand { flex-wrap: wrap; font-size: 17px; }
+      nav { display: none; }
+      .bento-hero, .bento-card { padding: 20px 18px; }
+      h1 { font-size: 27px; }
+      .hero-actions { flex-wrap: wrap; }
+      .bento-top, .bento-bottom, .time-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>

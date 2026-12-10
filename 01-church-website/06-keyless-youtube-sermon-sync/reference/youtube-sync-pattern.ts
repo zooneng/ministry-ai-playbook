@@ -36,8 +36,19 @@ const BIBLE_BOOK_RULES: readonly (readonly [string, string])[] = [
   ["딛", "디도서"], ["몬", "빌레몬서"], ["히", "히브리서"], ["약", "야고보서"], ["유", "유다서"], ["계", "요한계시록"],
 ];
 
+const MULTI_CHAR_BOOKS = BIBLE_BOOK_RULES.filter(([k]) => k.length >= 2)
+  .map(([k]) => k)
+  .join("|");
+const SINGLE_CHAR_BOOKS = BIBLE_BOOK_RULES.filter(([k]) => k.length === 1)
+  .map(([k]) => k)
+  .join("|");
+
 const CITATION_RE = new RegExp(
-  `((?:${BIBLE_BOOK_RULES.map(([k]) => k).join("|")})\\s*\\d{1,3}(?:\\s*(?:장|편|:|\\s)\\s*\\d{1,3}(?:\\s*[-~]\\s*\\d{1,3})*\\s*절?|\\s*(?:장|편)))`,
+  `(?<![가-힣A-Za-z0-9])(` +
+    `(?:${MULTI_CHAR_BOOKS})\\s*\\d{1,3}(?:\\s*(?:장|편|:|\\s)\\s*\\d{1,3}(?:\\s*[-~]\\s*\\d{1,3})*\\s*절?|\\s*(?:장|편))` +
+    `|` +
+    `(?:${SINGLE_CHAR_BOOKS})\\s*\\d{1,3}\\s*(?::\\s*\\d{1,3}(?:\\s*[-~]\\s*\\d{1,3})*\\s*절?|(?:장|편)(?:\\s*\\d{1,3}(?:\\s*[-~]\\s*\\d{1,3})*\\s*절?)?)` +
+    `)`,
   "u"
 );
 
@@ -109,18 +120,61 @@ export function validateYoutubeVideoIdOrUrl(rawInput: string): string | null {
   }
 }
 
+function extractBalancedJsonObject(source: string, openBraceIdx: number): string {
+  let depth = 0;
+  let inString = false;
+  let escaped = false;
+
+  for (let i = openBraceIdx; i < source.length; i += 1) {
+    const ch = source[i];
+    if (inString) {
+      if (escaped) {
+        escaped = false;
+      } else if (ch === "\\") {
+        escaped = true;
+      } else if (ch === '"') {
+        inString = false;
+      }
+      continue;
+    }
+    if (ch === '"') {
+      inString = true;
+    } else if (ch === "{") {
+      depth += 1;
+    } else if (ch === "}") {
+      depth -= 1;
+      if (depth === 0) {
+        return source.slice(openBraceIdx, i + 1);
+      }
+    }
+  }
+  throw new Error("유튜브 채널 초기 JSON 블록 경계를 찾지 못했습니다.");
+}
+
 export function extractYtInitialDataFromHtml(html: string): unknown {
   if (html.length > 6 * 1024 * 1024) {
     throw new Error("유튜브 응답 본문 크기가 허용 한도를 초과했습니다.");
   }
-  const marker = "var ytInitialData = ";
-  const start = html.indexOf(marker);
-  const end =
-    start >= 0 ? html.indexOf(";</script>", start + marker.length) : -1;
-  if (start < 0 || end < 0) {
+  const markers = [
+    "var ytInitialData = ",
+    'window["ytInitialData"] = ',
+    "window['ytInitialData'] = ",
+  ];
+  let jsonStart = -1;
+  for (const m of markers) {
+    const idx = html.indexOf(m);
+    if (idx >= 0) {
+      const braceIdx = html.indexOf("{", idx + m.length);
+      if (braceIdx >= 0 && braceIdx - (idx + m.length) < 16) {
+        jsonStart = braceIdx;
+        break;
+      }
+    }
+  }
+  if (jsonStart < 0) {
     throw new Error("유튜브 채널 초기 데이터를 해석하지 못했습니다.");
   }
-  return JSON.parse(html.slice(start + marker.length, end)) as unknown;
+  return JSON.parse(extractBalancedJsonObject(html, jsonStart)) as unknown;
 }
 
 function parseDurationSeconds(dur: string): number {
@@ -251,8 +305,10 @@ export function parseYoutubeSermonHeadline(
   if (cm && cm.index !== undefined) {
     scripture = cm[1].replace(/\s+/g, " ").trim();
     for (const [abbr, full] of BIBLE_BOOK_RULES) {
-      if (scripture.startsWith(`${abbr} `) || /^[0-9]/.test(scripture.slice(abbr.length))) {
-        scripture = `${full} ${scripture.slice(abbr.length).trim()}`;
+      if (!scripture.startsWith(abbr)) continue;
+      const rest = scripture.slice(abbr.length);
+      if (rest.startsWith(" ") || /^[0-9]/.test(rest)) {
+        scripture = `${full} ${rest.trim()}`;
         break;
       }
     }
