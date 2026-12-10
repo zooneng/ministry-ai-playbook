@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>양식 5번 — 다음세대 및 마을 사랑방 벤토 매거진형</title>
+  <style>
+    :root {
+      --canvas: #EEF4F8;
+      --card: #FFFFFF;
+      --sky: #0284C7;
+      --sky-soft: #E0F2FE;
+      --mint: #0D9488;
+      --mint-soft: #CCFBF1;
+      --amber-soft: #FEF3C7;
+      --ink: #0F172A;
+      --muted: #475569;
+      --line: #DCE6F0;
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    ::-webkit-scrollbar { display: none; }
+    body {
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif;
+      font-size: 16px;
+      line-height: 1.58;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+      padding: 18px 26px 32px;
+    }
+    .shell { max-width: 1240px; margin: 0 auto; }
+    .pill-nav {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 12px 22px;
+      display: flex; justify-content: space-between; align-items: center;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 19px; }
+    .brand-badge {
+      background: var(--sky-soft); color: var(--sky);
+      font-size: 12px; font-weight: 800; padding: 4px 11px; border-radius: 999px;
+    }
+    nav { display: flex; gap: 24px; font-size: 15px; font-weight: 700; color: var(--muted); }
+    nav a { color: var(--muted); text-decoration: none; }
+    .cta-pill {
+      background: var(--sky); color: #FFFFFF; text-decoration: none;
+      padding: 9px 18px; border-radius: 999px; font-size: 14px; font-weight: 800;
+    }
+    .bento-top {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+      margin-bottom: 18px;
+    }
+    .bento-hero {
+      background: linear-gradient(135deg, #FFFFFF 0%, #F0F9FF 100%);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 32px 34px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .chip {
+      display: inline-block; width: fit-content;
+      background: var(--mint-soft); color: #115E59;
+      font-size: 13px; font-weight: 800; padding: 5px 13px; border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: 36px; line-height: 1.28; letter-spacing: -0.03em;
+      font-weight: 800; margin-bottom: 12px;
+    }
+    .hero-copy { color: var(--muted); font-size: 16px; margin-bottom: 22px; max-width: 560px; }
+    .family-badges { display: flex; flex-wrap: wrap; gap: 9px; margin-bottom: 22px; }
+    .f-badge {
+      background: #FFFFFF; border: 1px solid #BAE6FD; color: #0369A1;
+      padding: 7px 13px; border-radius: 12px; font-size: 13.5px; font-weight: 700;
+    }
+    .hero-actions { display: flex; gap: 10px; }
+    .btn-sky {
+      background: var(--sky); color: #FFFFFF; padding: 12px 22px;
+      border-radius: 14px; text-decoration: none; font-weight: 800; font-size: 15px;
+    }
+    .btn-white {
+      background: #FFFFFF; color: var(--ink); border: 1px solid var(--line);
+      padding: 12px 20px; border-radius: 14px; text-decoration: none; font-weight: 700; font-size: 15px;
+    }
+    .right-stack { display: grid; gap: 18px; }
+    .bento-card {
+      background: var(--card); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 22px 24px;
+    }
+    .bento-card.sky-fill {
+      background: var(--sky); color: #FFFFFF; border: none;
+    }
+    .card-kicker { font-size: 12px; font-weight: 800; letter-spacing: 0.04em; margin-bottom: 6px; color: var(--sky); }
+    .sky-fill .card-kicker { color: #BAE6FD; }
+    .bento-card h2 { font-size: 20px; font-weight: 800; margin-bottom: 10px; }
+    .time-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    .time-box {
+      background: rgba(255,255,255,0.14); border-radius: 12px; padding: 10px 13px;
+    }
+    .time-box strong { display: block; font-size: 15px; }
+    .time-box span { font-size: 12.5px; color: #E0F2FE; }
+    .bento-bottom {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    }
+    .dept-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
+    .dept-tag {
+      background: var(--sky-soft); color: #0369A1;
+      font-size: 13px; font-weight: 700; padding: 5px 11px; border-radius: 999px;
+    }
+    .cafe-highlight {
+      margin-top: 10px; background: var(--amber-soft); color: #92400E;
+      border-radius: 12px; padding: 10px 13px; font-size: 13.5px; font-weight: 700;
+    }
+    .info-lines { display: grid; gap: 7px; margin-top: 10px; font-size: 14px; color: var(--muted); }
+    .info-lines strong { color: var(--ink); }
+    @media (max-width: 920px) {
+      .bento-top, .bento-bottom { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <header class="pill-nav">
+      <div class="brand">
+        <span>햇살마을교회</span>
+        <span class="brand-badge">양식 5번 — 다음세대 및 마을 사랑방 벤토형</span>
+      </div>
+      <nav>
+        <a href="#bento">한눈에 보기</a>
+        <a href="#kids">아이와 첫 방문</a>
+        <a href="#sermon">주일 말씀</a>
+        <a href="#cafe">주중 열린 북카페</a>
+      </nav>
+      <a class="cta-pill" href="#kids">아이 동반 방문 안내</a>
+    </header>
+
+    <section class="bento-top" id="bento">
+      <div class="bento-hero">
+        <div>
+          <span class="chip">복잡한 메뉴 클릭 없이 6칸 카드로 한눈에 보는 교회</span>
+          <h1>아이 울음소리도 기쁨이 되는,<br />온 가족에게 열려 있는 이웃 교회</h1>
+          <p class="hero-copy">
+            유모차를 끌고 처음 방문하는 젊은 부모님부터 주중 쉼터를 찾는 동네 이웃까지, 필요한 안내를 카드 한 장씩 직관적으로 담았습니다.
+          </p>
+          <div class="family-badges">
+            <span class="f-badge">1층 유모차 무턱 진입 및 수유실</span>
+            <span class="f-badge">11시 부모님과 자녀 동시 예배</span>
+            <span class="f-badge">본관 앞 평지 주차 40대</span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn-sky" href="#visit">이번 주일 방문 및 주차 안내</a>
+          <a class="btn-white" href="#bulletin">이번 주 한글 주보 열기</a>
+        </div>
+      </div>
+
+      <div class="right-stack">
+        <div class="bento-card sky-fill">
+          <div class="card-kicker">SUNDAY SCHEDULE</div>
+          <h2>부모님과 아이가 같은 시간에 예배합니다</h2>
+          <div class="time-grid">
+            <div class="time-box"><strong>오전 09:00 1부 예배</strong><span>본당 2층 조용한 경건예배</span></div>
+            <div class="time-box"><strong>오전 11:00 온가족 2부</strong><span>본당 및 유튜브 생중계</span></div>
+            <div class="time-box"><strong>오전 11:00 영유아, 초등</strong><span>1층 자모실 및 2층 키즈홀</span></div>
+            <div class="time-box"><strong>오후 01:30 청소년, 청년</strong><span>3층 비전홀 소그룹 모임</span></div>
+          </div>
+        </div>
+
+        <div class="bento-card">
+          <div class="card-kicker">1-MINUTE SERMON</div>
+          <h2>먼저 달려와 안아 주시는 아버지의 집</h2>
+          <p style="font-size: 14.5px; color: var(--muted);">누가복음 15장 11절~24절 | 유튜브 설교 다시 보기와 가정 식탁 대화 질문 2가지를 함께 보실 수 있습니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bento-bottom">
+      <article class="bento-card" id="kids">
+        <div class="card-kicker">NEXT GENERATION</div>
+        <h2>연령별 주일학교 안내</h2>
+        <p style="font-size: 14px; color: var(--muted);">첫 방문 시 1층 안내 데스크에서 담당 교역자가 각 연령 부서실까지 함께 동행합니다.</p>
+        <div class="dept-row">
+          <span class="dept-tag">영아 및 유치부 (1~7세)</span>
+          <span class="dept-tag">어린이부 (초1~6)</span>
+          <span class="dept-tag">청소년부</span>
+        </div>
+      </article>
+
+      <article class="bento-card" id="cafe">
+        <div class="card-kicker">OPEN NEIGHBORHOOD</div>
+        <h2>주중 열린 마을 북카페</h2>
+        <p style="font-size: 14px; color: var(--muted);">교회 등록 여부와 관계없이 동네 주민과 학부모 누구나 머물며 책을 읽을 수 있는 열린 공간입니다.</p>
+        <div class="cafe-highlight">화요일~토요일 오전 10:00 ~ 오후 05:00 무료 개방</div>
+      </article>
+
+      <article class="bento-card">
+        <div class="card-kicker">BULLETIN &amp; CONTACT</div>
+        <h2>주간 소식 및 오시는 길</h2>
+        <div class="info-lines">
+          <div><strong>한글 주보:</strong> 매주 토요일 저녁 홈페이지 자동 게시</div>
+          <div><strong>교회 위치:</strong> 도로명 주소 및 버스 정류장 입력란</div>
+          <div><strong>대표 문의:</strong> 010-****-**** | 담임목사 성함 입력란</div>
+        </div>
+      </article>
+    </section>
+  </div>
+</body>
+</html>

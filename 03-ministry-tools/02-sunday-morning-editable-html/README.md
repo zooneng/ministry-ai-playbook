@@ -15,5 +15,5 @@ AI로 깔끔하게 조판된 `PDF` 설교안이나 나눔지를 뽑아 두었는
 
 ## 2. 내 AI에 바로 학습시키는 방법
 
-- **웹 채팅 AI** (`ChatGPT`, `Claude`): 같은 폴더의 **`copy-to-ai.md`** 내용을 복사해 HTML 유인물이나 인쇄용 문서 생성 시 함께 적용해 달라고 지시하십시오.
+- **웹 채팅 AI** (`ChatGPT`, `Claude`): 같은 폴더의 [**`copy-to-ai.md` 바로 열어서 복사하기**](copy-to-ai.md) 내용을 복사해 HTML 유인물이나 인쇄용 문서 생성 시 함께 적용해 달라고 지시하십시오.
 - **코딩 에이전트** (`Antigravity`, `Claude Code`, `Cursor`): `ai-blueprint.md`, `reference/instant-edit-html-builder.py`, `checklist.md`를 읽고 문서 생성 스크립트에 연결하게 지시하십시오.

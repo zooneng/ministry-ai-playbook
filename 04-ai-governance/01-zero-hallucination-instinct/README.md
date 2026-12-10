@@ -19,4 +19,4 @@
 
 ## 2. 내 AI에 바로 학습시키는 방법
 
-- **`ChatGPT`, `Claude`, `Gemini`, 코딩 도구 공통**: 같은 폴더의 **`copy-to-ai.md`** 내용을 복사해 내 AI 계정의 **전역 맞춤 지침** (`Custom Instructions`) 맨 윗줄에 붙여넣어 두십시오.
+- **`ChatGPT`, `Claude`, `Gemini`, 코딩 도구 공통**: 같은 폴더의 [**`copy-to-ai.md` 바로 열어서 복사하기**](copy-to-ai.md) 내용을 복사해 내 AI 계정의 **전역 맞춤 지침** (`Custom Instructions`) 맨 윗줄에 붙여넣어 두십시오.

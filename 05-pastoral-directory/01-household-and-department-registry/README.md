@@ -16,5 +16,5 @@
 ## 2. 운영체제 안내 (`Mac Native`) 및 AI 학습 방법
 
 - **운영체제 안내**: 참조 원본(`PastoralDirectorySchemaAndStore.swift`)은 **`macOS Native`** (`SwiftUI` 및 내장 `SQLite3`) 전용입니다. **윈도우** (`Windows`) 사용자는 AI에 붙여넣을 때 *"윈도우 PC에서 실행되는 앱(`Electron`, `Tauri`, 로컬 웹앱)으로 변환해 구현해 줘"*라고 함께 지시하십시오.
-- **웹 채팅 AI** (`ChatGPT`, `Claude`, `Gemini`): 같은 폴더의 **`copy-to-ai.md`** 파일 전체를 복사해 붙여넣고 우리 교회의 교구 및 부서 구성에 맞는 교적부 저장소를 설계해 달라고 요청하십시오.
+- **웹 채팅 AI** (`ChatGPT`, `Claude`, `Gemini`): 같은 폴더의 [**`copy-to-ai.md` 바로 열어서 복사하기**](copy-to-ai.md) 파일 전체를 복사해 붙여넣고 우리 교회의 교구 및 부서 구성에 맞는 교적부 저장소를 설계해 달라고 요청하십시오.
 - **코딩 에이전트** (`Antigravity`, `Claude Code`, `Cursor`, `Codex`): `ai-blueprint.md`, `reference/PastoralDirectorySchemaAndStore.swift`, `checklist.md`를 읽고 로컬 교적부 핵심 저장소를 구현하게 지시하십시오.

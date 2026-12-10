@@ -15,4 +15,4 @@
 
 ## 2. 내 AI에 바로 학습시키는 방법
 
-- **`Antigravity`, `Claude Code`, `Cursor`, `ChatGPT` 사용자**: 같은 폴더의 **`copy-to-ai.md`** 내용을 복사해 새 프로젝트를 시작할 때 붙여넣으십시오.
+- **`Antigravity`, `Claude Code`, `Cursor`, `ChatGPT` 사용자**: 같은 폴더의 [**`copy-to-ai.md` 바로 열어서 복사하기**](copy-to-ai.md) 내용을 복사해 새 프로젝트를 시작할 때 붙여넣으십시오.

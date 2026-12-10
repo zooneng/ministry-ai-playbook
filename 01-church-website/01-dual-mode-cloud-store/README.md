@@ -18,5 +18,5 @@
 
 ## 2. 내 AI에 바로 학습시키는 방법
 
-- **웹 채팅 AI** (`ChatGPT`, `Claude`): 같은 폴더의 **`copy-to-ai.md`** 파일 하나만 열어 내용을 통째로 복사해 붙여넣으십시오.
+- **웹 채팅 AI** (`ChatGPT`, `Claude`): 같은 폴더의 [**`copy-to-ai.md` 바로 열어서 복사하기**](copy-to-ai.md) 파일 하나만 열어 내용을 통째로 복사해 붙여넣으십시오.
 - **코딩 에이전트** (`Antigravity`, `Claude Code`, `Cursor`): 이 폴더 경로를 지정해 `ai-blueprint.md`, `reference/schema.sql`, `reference/cloud-store-pattern.ts`, `checklist.md` 순서로 적용하게 지시하십시오.

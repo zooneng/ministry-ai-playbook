@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>양식 3번 — 도시 감성 청년 및 워십 미디어형</title>
+  <style>
+    :root {
+      --stage: #0B1120;
+      --stage-card: #131C31;
+      --stage-line: rgba(255, 255, 255, 0.12);
+      --coral: #EA580C;
+      --coral-bright: #FB923C;
+      --light-bg: #F8FAFC;
+      --ink: #0F172A;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    ::-webkit-scrollbar { display: none; }
+    body {
+      background: var(--light-bg);
+      color: var(--ink);
+      font-family: "Pretendard", "Apple SD Gothic Neo", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+    .dark-zone {
+      background:
+        radial-gradient(circle at 78% 22%, rgba(234, 88, 12, 0.22), transparent 42%),
+        radial-gradient(circle at 18% 10%, rgba(56, 189, 248, 0.14), transparent 38%),
+        var(--stage);
+      color: #F8FAFC;
+      padding-bottom: 36px;
+    }
+    header {
+      max-width: 1240px; margin: 0 auto;
+      padding: 20px 32px;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid var(--stage-line);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
+    .brand-pill { font-size: 11px; background: rgba(255,255,255,0.1); padding: 4px 10px; border-radius: 999px; color: #CBD5E1; font-weight: 600; }
+    nav { display: flex; gap: 28px; font-size: 15px; font-weight: 600; }
+    nav a { color: #CBD5E1; text-decoration: none; }
+    .live-btn {
+      background: var(--coral); color: #FFFFFF; font-size: 13px; font-weight: 800;
+      padding: 8px 16px; border-radius: 999px; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 7px;
+    }
+    .live-dot { width: 8px; height: 8px; border-radius: 999px; background: #FFF; }
+    .hero-wrap {
+      max-width: 1240px; margin: 0 auto; padding: 34px 32px 10px;
+      display: grid; grid-template-columns: 1.15fr 1fr; gap: 30px; align-items: center;
+    }
+    .series-badge {
+      display: inline-block; color: var(--coral-bright);
+      background: rgba(234, 88, 12, 0.16); border: 1px solid rgba(251, 146, 60, 0.35);
+      padding: 5px 13px; border-radius: 999px; font-size: 13px; font-weight: 700; margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 42px; line-height: 1.22; letter-spacing: -0.035em;
+      font-weight: 800; margin-bottom: 14px;
+    }
+    .hero-sub { color: #94A3B8; font-size: 16.5px; margin-bottom: 24px; max-width: 520px; }
+    .hero-btns { display: flex; gap: 12px; margin-bottom: 24px; }
+    .btn-coral {
+      background: var(--coral); color: #FFFFFF; padding: 13px 24px;
+      border-radius: 12px; font-weight: 800; text-decoration: none; font-size: 15px;
+    }
+    .btn-glass {
+      background: rgba(255,255,255,0.08); color: #F8FAFC;
+      border: 1px solid var(--stage-line); padding: 13px 22px;
+      border-radius: 12px; font-weight: 700; text-decoration: none; font-size: 15px;
+    }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .topic-chip {
+      font-size: 13px; color: #CBD5E1; background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1); padding: 6px 12px; border-radius: 999px;
+    }
+    .player-card {
+      background: linear-gradient(160deg, #1E293B 0%, #0F172A 100%);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.35);
+    }
+    .screen-mock {
+      height: 196px;
+      border-radius: 14px;
+      background:
+        linear-gradient(135deg, rgba(234, 88, 12, 0.34), rgba(30, 58, 138, 0.65)),
+        #090D16;
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 18px 20px; margin-bottom: 16px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .ep-top { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; color: #FDBA74; }
+    .play-circle {
+      width: 52px; height: 52px; border-radius: 999px;
+      background: rgba(255,255,255,0.95); color: var(--stage);
+      display: grid; place-items: center; font-weight: 900; font-size: 18px;
+      margin: auto;
+    }
+    .ep-bottom { font-size: 13px; color: #E2E8F0; font-weight: 600; }
+    .player-title { font-size: 20px; font-weight: 800; margin-bottom: 4px; }
+    .player-meta { font-size: 13.5px; color: #94A3B8; }
+    .light-zone {
+      max-width: 1240px; margin: 0 auto; padding: 28px 32px 34px;
+    }
+    .zone-bar {
+      display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 16px;
+    }
+    .zone-bar h2 { font-size: 21px; font-weight: 800; }
+    .zone-bar span { font-size: 14px; color: var(--muted); }
+    .track-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .track-card {
+      background: #FFFFFF; border: 1px solid #E2E8F0;
+      border-radius: 18px; padding: 22px 24px;
+    }
+    .track-kicker { font-size: 12px; font-weight: 800; color: var(--coral); margin-bottom: 6px; }
+    .track-card h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+    .track-card p { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+    .track-foot { font-size: 13px; font-weight: 700; color: var(--ink); background: #F1F5F9; padding: 7px 12px; border-radius: 8px; display: inline-block; }
+    @media (max-width: 920px) {
+      .hero-wrap, .track-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="dark-zone">
+    <header>
+      <div class="brand">
+        <span>도시빛교회 CITYLIGHT</span>
+        <span class="brand-pill">양식 3번 — 청년 및 워십 미디어형</span>
+      </div>
+      <nav>
+        <a href="#series">설교 시리즈</a>
+        <a href="#worship">워십 아카이브</a>
+        <a href="#groups">청년 소그룹</a>
+        <a href="#lounge">새가족 라운지</a>
+      </nav>
+      <a class="live-btn" href="#live"><span class="live-dot"></span>주일 11:00, 14:00 LIVE</a>
+    </header>
+
+    <section class="hero-wrap">
+      <div>
+        <span class="series-badge">8주 연속 강해 시리즈 | 로마서 8장</span>
+        <h1>복음, 지친 도시의 일상<br />한복판에 다시 서다</h1>
+        <p class="hero-sub">
+          주일 오전 11시 통합예배와 오후 2시 청년 워십이 열리는 도시 공동체입니다. 설교 시리즈별 영상과 소그룹 나눔 질문을 한곳에서 이어 보실 수 있습니다.
+        </p>
+        <div class="hero-btns">
+          <a class="btn-coral" href="#watch">이번 주 설교 바로 재생</a>
+          <a class="btn-glass" href="#notes">소그룹 나눔 질문지 열기</a>
+        </div>
+        <div class="tag-row">
+          <span class="topic-chip">#복음과일터</span>
+          <span class="topic-chip">#진로와소명</span>
+          <span class="topic-chip">#로마서강해</span>
+          <span class="topic-chip">#청년소그룹</span>
+        </div>
+      </div>
+
+      <div class="player-card">
+        <div class="screen-mock">
+          <div class="ep-top"><span>SERIES EP.04</span><span>34:15 HD</span></div>
+          <div class="play-circle">▶</div>
+          <div class="ep-bottom">유튜브 채널 무키 자동 분류 연동</div>
+        </div>
+        <div class="player-title">탄식조차 기도가 되게 하시는 성령</div>
+        <div class="player-meta">로마서 8장 26절~30절 | 주일 2시 청년 워십 설교 | 대표문의 010-****-****</div>
+      </div>
+    </section>
+  </div>
+
+  <section class="light-zone">
+    <div class="zone-bar">
+      <h2>주중 커뮤니티 트랙 및 새가족 안내</h2>
+      <span>강단 위 미디어 아카이브와 따뜻한 오프라인 소그룹을 한 화면에 연결합니다</span>
+    </div>
+    <div class="track-grid">
+      <article class="track-card">
+        <div class="track-kicker">SMALL GROUPS</div>
+        <h3>직장인 및 대학생 소그룹</h3>
+        <p>주일 오후와 수요일 저녁, 삶의 고민과 한 주간 말씀을 솔직하게 나누는 연령별 소그룹 모임입니다.</p>
+        <span class="track-foot">주일 오후 03:40 및 수요 저녁</span>
+      </article>
+      <article class="track-card">
+        <div class="track-kicker">NEWCOMER LOUNGE</div>
+        <h3>3주 새가족 웰컴 라운지</h3>
+        <p>교회가 처음이거나 오랜만에 예배당을 찾은 분들을 위해 부담 없는 다과와 열린 질의응답 시간을 준비했습니다.</p>
+        <span class="track-foot">본관 2층 라운지 상시 운영</span>
+      </article>
+      <article class="track-card">
+        <div class="track-kicker">FRIDAY WORSHIP</div>
+        <h3>금요 찬양과 중보의 밤</h3>
+        <p>한 주의 끝자락에서 깊이 있는 찬양과 합심기도로 영적 호흡을 회복하는 열린 저녁 집회입니다.</p>
+        <span class="track-foot">매주 금요일 오후 08:00</span>
+      </article>
+    </div>
+  </section>
+</body>
+</html>

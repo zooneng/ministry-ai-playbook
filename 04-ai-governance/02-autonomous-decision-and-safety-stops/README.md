@@ -18,4 +18,4 @@ AI와 일할 때 양극단의 불편이 생깁니다. 한편으로는 글자 크
 
 ## 2. 내 AI에 바로 학습시키는 방법
 
-- **`ChatGPT`, `Claude`, `Antigravity`, `Claude Code`, `Cursor` 사용자**: 같은 폴더의 **`copy-to-ai.md`** 내용을 전역 지침에 추가해 두십시오.
+- **`ChatGPT`, `Claude`, `Antigravity`, `Claude Code`, `Cursor` 사용자**: 같은 폴더의 [**`copy-to-ai.md` 바로 열어서 복사하기**](copy-to-ai.md) 내용을 전역 지침에 추가해 두십시오.

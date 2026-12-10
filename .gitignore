@@ -14,3 +14,5 @@ out/
 *.sqlite-*
 .build/
 .swiftpm/
+__pycache__/
+*.py[cod]

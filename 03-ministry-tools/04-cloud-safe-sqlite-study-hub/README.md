@@ -18,5 +18,5 @@
 
 ## 2. 내 AI에 바로 학습시키는 방법
 
-- **웹 채팅 AI** (`ChatGPT`, `Claude`): 같은 폴더의 **`copy-to-ai.md`** 내용을 복사해 개인 설교예화장이나 성경 묵상 앱 데이터 구조 설계를 지시하십시오.
+- **웹 채팅 AI** (`ChatGPT`, `Claude`): 같은 폴더의 [**`copy-to-ai.md` 바로 열어서 복사하기**](copy-to-ai.md) 내용을 복사해 개인 설교예화장이나 성경 묵상 앱 데이터 구조 설계를 지시하십시오.
 - **코딩 에이전트** (`Antigravity`, `Claude Code`, `Cursor`): `ai-blueprint.md`, `reference/cloud-safe-sqlite-mirror.py`, `checklist.md`를 읽고 데이터 계층을 구현하게 지시하십시오.

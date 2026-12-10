@@ -20,5 +20,5 @@
 
 ## 2. 내 AI에 바로 학습시키는 방법
 
-- **웹 채팅 AI** (`ChatGPT`, `Claude`): 같은 폴더의 **`copy-to-ai.md`** 파일 하나만 복사해 우리 교회 실제 주보 샘플 파일과 함께 붙여넣으십시오.
+- **웹 채팅 AI** (`ChatGPT`, `Claude`): 같은 폴더의 [**`copy-to-ai.md` 바로 열어서 복사하기**](copy-to-ai.md) 파일 하나만 복사해 우리 교회 실제 주보 샘플 파일과 함께 붙여넣으십시오.
 - **코딩 에이전트** (`Antigravity`, `Claude Code`, `Cursor`): `ai-blueprint.md`와 완결 바이너리 파서인 `reference/hwp-hwpx-parser.ts`, `checklist.md`를 읽고 우리 교회 주보 제목 규칙에 맞춰 적용하게 지시하십시오.

@@ -16,5 +16,5 @@
 ## 2. 운영체제 안내 (`Mac Native`) 및 AI 학습 방법
 
 - **운영체제 안내**: 참조 원본(`SmallGroupMeetingKitStore.swift`)은 **`macOS Native`** (`Swift`) 기준입니다. **윈도우** (`Windows`) 사용자는 동일한 4파트 문항 구조와 교적 연동 규칙을 윈도우용 앱이나 웹 양식으로 변환해 달라고 지시하십시오.
-- **웹 채팅 AI** (`ChatGPT`, `Claude`, `Gemini`): 같은 폴더의 **`copy-to-ai.md`** 파일 전체를 복사해 붙여넣고 우리 부서 연령대에 맞는 소그룹 첫 만남 양식이나 관리 도구를 만들어 달라고 요청하십시오.
+- **웹 채팅 AI** (`ChatGPT`, `Claude`, `Gemini`): 같은 폴더의 [**`copy-to-ai.md` 바로 열어서 복사하기**](copy-to-ai.md) 파일 전체를 복사해 붙여넣고 우리 부서 연령대에 맞는 소그룹 첫 만남 양식이나 관리 도구를 만들어 달라고 요청하십시오.
 - **코딩 에이전트** (`Antigravity`, `Claude Code`, `Cursor`, `Codex`): `ai-blueprint.md`, `reference/SmallGroupMeetingKitStore.swift`, `checklist.md`를 읽고 교적 연동 만남 키트 모듈을 구현하게 지시하십시오.

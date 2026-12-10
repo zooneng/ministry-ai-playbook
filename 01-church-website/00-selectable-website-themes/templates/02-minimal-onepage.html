@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>양식 2번 — 담백한 개척교회 및 소공동체 원페이지형</title>
+  <style>
+    :root {
+      --bg: #F6F5F2;
+      --surface: #FFFFFF;
+      --stone: #ECEAE3;
+      --ink: #1C1917;
+      --muted: #57534E;
+      --teal: #0F766E;
+      --teal-soft: #CCFBF1;
+      --line: #E2DFD7;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    ::-webkit-scrollbar { display: none; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: "Pretendard", "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+    }
+    header {
+      max-width: 1120px; margin: 0 auto;
+      padding: 22px 28px 18px;
+      border-bottom: 1px solid var(--line);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo { font-weight: 800; font-size: 19px; letter-spacing: -0.02em; display: flex; align-items: center; gap: 10px; }
+    .logo-dot { width: 10px; height: 10px; border-radius: 999px; background: var(--teal); }
+    .logo-tag { font-size: 12px; font-weight: 600; color: var(--muted); background: var(--stone); padding: 3px 9px; border-radius: 999px; }
+    nav { display: flex; gap: 26px; font-size: 15px; font-weight: 600; color: var(--muted); }
+    nav a { color: var(--muted); text-decoration: none; }
+    main { max-width: 1120px; margin: 0 auto; padding: 38px 28px 34px; }
+    .hero-center {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 34px;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 13px; font-weight: 700; color: var(--teal);
+      background: #E6F7F5; border: 1px solid #B6EBE5;
+      padding: 5px 14px; border-radius: 999px; margin-bottom: 16px;
+    }
+    h1 {
+      font-size: 40px; line-height: 1.28; letter-spacing: -0.035em;
+      font-weight: 800; margin-bottom: 14px; color: var(--ink);
+    }
+    .hero-desc {
+      font-size: 17px; color: var(--muted); max-width: 640px; margin: 0 auto 22px;
+    }
+    .hero-meta-pills {
+      display: inline-flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+    }
+    .meta-pill {
+      background: var(--surface); border: 1px solid var(--line);
+      padding: 9px 18px; border-radius: 999px; font-size: 14px; font-weight: 700;
+    }
+    .meta-pill strong { color: var(--teal); margin-right: 6px; }
+    .promise-section {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 26px 30px;
+      margin-bottom: 22px;
+    }
+    .section-head {
+      display: flex; justify-content: space-between; align-items: baseline;
+      margin-bottom: 18px;
+    }
+    .section-head h2 { font-size: 19px; font-weight: 800; }
+    .section-head span { font-size: 13px; color: var(--muted); }
+    .steps {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px;
+    }
+    .step-box {
+      background: var(--bg);
+      border-radius: 14px;
+      padding: 18px 20px;
+      border: 1px solid #EAE7DF;
+    }
+    .step-num {
+      font-size: 12px; font-weight: 800; color: var(--teal);
+      letter-spacing: 0.05em; margin-bottom: 6px;
+    }
+    .step-box h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
+    .step-box p { font-size: 14px; color: var(--muted); line-height: 1.55; }
+    .bottom-pair {
+      display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px;
+    }
+    .panel {
+      background: var(--surface); border: 1px solid var(--line);
+      border-radius: 18px; padding: 24px 28px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .panel-label { font-size: 12px; font-weight: 800; color: var(--teal); margin-bottom: 8px; }
+    .panel h3 { font-size: 21px; font-weight: 800; margin-bottom: 8px; letter-spacing: -0.02em; }
+    .panel p { font-size: 14.5px; color: var(--muted); margin-bottom: 16px; }
+    .panel-actions { display: flex; gap: 10px; }
+    .btn-dark {
+      background: var(--ink); color: #FFFFFF; text-decoration: none;
+      padding: 10px 18px; border-radius: 10px; font-size: 14px; font-weight: 700;
+    }
+    .btn-soft {
+      background: var(--stone); color: var(--ink); text-decoration: none;
+      padding: 10px 16px; border-radius: 10px; font-size: 14px; font-weight: 700;
+    }
+    .guide-rows { display: grid; gap: 10px; font-size: 14.5px; }
+    .guide-row {
+      display: flex; justify-content: space-between;
+      padding-bottom: 9px; border-bottom: 1px solid var(--bg);
+    }
+    .guide-row span { color: var(--muted); }
+    .guide-row strong { color: var(--ink); }
+    @media (max-width: 900px) {
+      .steps, .bottom-pair { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <span class="logo-dot"></span>
+      <span>동행공동체교회</span>
+      <span class="logo-tag">양식 2번 — 개척 및 소공동체 원페이지형</span>
+    </div>
+    <nav>
+      <a href="#story">공동체 소개</a>
+      <a href="#promise">첫 방문 안심 약속</a>
+      <a href="#word">이번 주 말씀</a>
+      <a href="#floor">층별 및 교통 안내</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-center">
+      <span class="kicker">게시글이 많지 않아도 빈칸 없이 단정하게 채워지는 원페이지 구조</span>
+      <h1>화려한 프로그램보다<br />한 사람의 삶과 기도를 귀히 여깁니다</h1>
+      <p class="hero-desc">
+        매주 수십 개의 게시판을 채워야 하는 부담 없이, 처음 교회를 찾는 이웃이 가장 궁금해하는 예배 분위기와 말씀, 찾아오는 길을 진솔하게 담았습니다.
+      </p>
+      <div class="hero-meta-pills">
+        <div class="meta-pill"><strong>주일 예배</strong>매주 일요일 오전 11:00</div>
+        <div class="meta-pill"><strong>수요 모임</strong>수요일 저녁 07:30 성경 읽기</div>
+        <div class="meta-pill"><strong>예배 장소</strong>도보 4분 상가 3층 예배실 (주소 입력란)</div>
+      </div>
+    </section>
+
+    <section class="promise-section" id="promise">
+      <div class="section-head">
+        <h2>처음 방문하시는 분께 드리는 세 가지 약속</h2>
+        <span>낯선 공간에서도 마음 편히 예배에 집중하실 수 있습니다</span>
+      </div>
+      <div class="steps">
+        <div class="step-box">
+          <div class="step-num">PROMISE 01</div>
+          <h3>자리에서 일어서는 소개가 없습니다</h3>
+          <p>예배 중 방문자를 일으켜 세우거나 공개 인사를 요청하지 않습니다. 조용히 예배만 드리고 돌아가셔도 괜찮습니다.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">PROMISE 02</div>
+          <h3>65분 담백한 예배와 말씀</h3>
+          <p>찬양 15분, 성경 봉독과 설교 35분, 공동기도 15분으로 구성되며 성경책이 없어도 화면 자막으로 함께 보실 수 있습니다.</p>
+        </div>
+        <div class="step-box">
+          <div class="step-num">PROMISE 03</div>
+          <h3>자율적인 다과와 열린 식탁</h3>
+          <p>예배 후 따뜻한 차와 간단한 점심 식탁이 열려 있습니다. 원하시는 분만 편하게 머물며 대화를 나누시면 됩니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="bottom-pair">
+      <article class="panel" id="word">
+        <div>
+          <div class="panel-label">이번 주 함께 나눈 말씀</div>
+          <h3>수고하고 무거운 짐 진 자들의 쉼터</h3>
+          <p>마태복음 11장 28절~30절 | 한 주간 치열한 일상을 살아낸 성도들이 그리스도의 멍에 안에서 누리는 참된 안식을 나눕니다.</p>
+        </div>
+        <div class="panel-actions">
+          <a class="btn-dark" href="#listen">설교 영상 및 음성 듣기</a>
+          <a class="btn-soft" href="#bulletin">이번 주 한 장 주보 열기</a>
+        </div>
+      </article>
+
+      <aside class="panel" id="floor">
+        <div>
+          <div class="panel-label">오시는 층별 안내 및 문의</div>
+          <div class="guide-rows">
+            <div class="guide-row"><span>건물 위치</span><strong>지하철역 2번 출구 도보 4분 3층</strong></div>
+            <div class="guide-row"><span>주차 안내</span><strong>건물 지하 주차장 및 인근 공영주차장</strong></div>
+            <div class="guide-row"><span>담임교역자</span><strong>성함 입력란</strong></div>
+            <div class="guide-row"><span>문의 연락처</span><strong>010-****-**** (문자 문의 환영)</strong></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+  </main>
+</body>
+</html>
