@@ -287,6 +287,7 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
       --line: #E3DEC9;
       --radius: 16px;
     }
+    html { scroll-behavior: smooth; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     ::-webkit-scrollbar { display: none; }
     body {
@@ -484,8 +485,8 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
   </header>
 
   <main>
-    <section class="hero-grid">
-      <div class="hero-welcome">
+    <section class="hero-grid" id="about">
+      <div class="hero-welcome" id="welcome">
         <div>
           <div class="eyebrow">온 세대가 말씀 안에 한 가족 되는 지역 교회</div>
           <h1>처음 오신 분도 어색하지 않은<br />따뜻한 주일 예배에 초대합니다</h1>
@@ -497,7 +498,7 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
             <a class="btn-outline" href="#sermon">이번 주 주일 설교 보기</a>
           </div>
         </div>
-        <div class="trust-strip">
+        <div class="trust-strip" id="visit">
           <div class="trust-item">1층 새가족 안내 데스크<span>예배 15분 전 친절히 동행 안내</span></div>
           <div class="trust-item">유아실 및 자모실 운영<span>본당 2층 실시간 영상 및 수유 공간</span></div>
           <div class="trust-item">본관 및 공영주차장 무료<span>주일 오전 8시 30분부터 개방</span></div>
@@ -541,7 +542,7 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
             </li>
           </ul>
         </div>
-        <div class="bulletin-bar">
+        <div class="bulletin-bar" id="bulletin">
           <span>이번 주 한글 주보 (.hwp, PDF) 열람</span>
           <span class="bulletin-badge">자동 추출 연동</span>
         </div>
@@ -549,7 +550,7 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
     </section>
 
     <section class="lower-grid">
-      <article class="card">
+      <article class="card" id="sermon">
         <span class="card-tag">유튜브 설교 자동 연동</span>
         <h3>부족함이 없는 목자의 식탁</h3>
         <div class="sermon-box">
@@ -558,7 +559,7 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
         </div>
       </article>
 
-      <article class="card">
+      <article class="card" id="directions">
         <span class="card-tag">이번 주 교회 소식</span>
         <h3>한글 주보 핵심 알림</h3>
         <ul class="news-list">
@@ -568,7 +569,7 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
         </ul>
       </article>
 
-      <article class="card">
+      <article class="card" id="nextgen">
         <span class="card-tag">다음세대와 가정</span>
         <h3>연령별 교육 및 소그룹</h3>
         <p style="font-size: 14px; color: var(--muted);">영유아부터 장년까지 세대별 눈높이에 맞춘 말씀 양육 공동체를 운영합니다.</p>
@@ -605,6 +606,7 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
       --teal-soft: #CCFBF1;
       --line: #E2DFD7;
     }
+    html { scroll-behavior: smooth; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     ::-webkit-scrollbar { display: none; }
     body {
@@ -737,7 +739,7 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
   </header>
 
   <main>
-    <section class="hero-center">
+    <section class="hero-center" id="story">
       <span class="kicker">게시글이 많지 않아도 빈칸 없이 단정하게 채워지는 원페이지 구조</span>
       <h1>화려한 프로그램보다<br />한 사람의 삶과 기도를 귀히 여깁니다</h1>
       <p class="hero-desc">
@@ -778,8 +780,8 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
       <article class="panel" id="word">
         <div>
           <div class="panel-label">이번 주 함께 나눈 말씀</div>
-          <h3>수고하고 무거운 짐 진 자들의 쉼터</h3>
-          <p>마태복음 11장 28절~30절 | 한 주간 치열한 일상을 살아낸 성도들이 그리스도의 멍에 안에서 누리는 참된 안식을 나눕니다.</p>
+          <h3 id="listen">수고하고 무거운 짐 진 자들의 쉼터</h3>
+          <p id="bulletin">마태복음 11장 28절~30절 | 한 주간 치열한 일상을 살아낸 성도들이 그리스도의 멍에 안에서 누리는 참된 안식을 나눕니다.</p>
         </div>
         <div class="panel-actions">
           <a class="btn-dark" href="#listen">설교 영상 및 음성 듣기</a>
@@ -824,6 +826,7 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
       --ink: #0F172A;
       --muted: #475569;
     }
+    html { scroll-behavior: smooth; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     ::-webkit-scrollbar { display: none; }
     body {
@@ -961,7 +964,7 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
       <a class="live-btn" href="#live"><span class="live-dot"></span>주일 11:00, 14:00 LIVE</a>
     </header>
 
-    <section class="hero-wrap">
+    <section class="hero-wrap" id="series">
       <div>
         <span class="series-badge">8주 연속 강해 시리즈 | 로마서 8장</span>
         <h1>복음, 지친 도시의 일상<br />한복판에 다시 서다</h1>
@@ -972,7 +975,7 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
           <a class="btn-coral" href="#watch">이번 주 설교 바로 재생</a>
           <a class="btn-glass" href="#notes">소그룹 나눔 질문지 열기</a>
         </div>
-        <div class="tag-row">
+        <div class="tag-row" id="notes">
           <span class="topic-chip">#복음과일터</span>
           <span class="topic-chip">#진로와소명</span>
           <span class="topic-chip">#로마서강해</span>
@@ -980,8 +983,8 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
         </div>
       </div>
 
-      <div class="player-card">
-        <div class="screen-mock">
+      <div class="player-card" id="live">
+        <div class="screen-mock" id="watch">
           <div class="ep-top"><span>SERIES EP.04</span><span>34:15 HD</span></div>
           <div class="play-circle">▶</div>
           <div class="ep-bottom">유튜브 채널 무키 자동 분류 연동</div>
@@ -998,19 +1001,19 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
       <span>강단 위 미디어 아카이브와 따뜻한 오프라인 소그룹을 한 화면에 연결합니다</span>
     </div>
     <div class="track-grid">
-      <article class="track-card">
+      <article class="track-card" id="groups">
         <div class="track-kicker">SMALL GROUPS</div>
         <h3>직장인 및 대학생 소그룹</h3>
         <p>주일 오후와 수요일 저녁, 삶의 고민과 한 주간 말씀을 솔직하게 나누는 연령별 소그룹 모임입니다.</p>
         <span class="track-foot">주일 오후 03:40 및 수요 저녁</span>
       </article>
-      <article class="track-card">
+      <article class="track-card" id="lounge">
         <div class="track-kicker">NEWCOMER LOUNGE</div>
         <h3>3주 새가족 웰컴 라운지</h3>
         <p>교회가 처음이거나 오랜만에 예배당을 찾은 분들을 위해 부담 없는 다과와 열린 질의응답 시간을 준비했습니다.</p>
         <span class="track-foot">본관 2층 라운지 상시 운영</span>
       </article>
-      <article class="track-card">
+      <article class="track-card" id="worship">
         <div class="track-kicker">FRIDAY WORSHIP</div>
         <h3>금요 찬양과 중보의 밤</h3>
         <p>한 주의 끝자락에서 깊이 있는 찬양과 합심기도로 영적 호흡을 회복하는 열린 저녁 집회입니다.</p>
@@ -1042,6 +1045,7 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
       --burgundy: #9A3412;
       --rule: #D6CFC2;
     }
+    html { scroll-behavior: smooth; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     ::-webkit-scrollbar { display: none; }
     body {
@@ -1190,7 +1194,7 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
   </header>
 
   <main>
-    <section class="epigraph">
+    <section class="epigraph" id="confession">
       <div class="epigraph-text serif">
         “너희는 사도들과 선지자들의 터 위에 세우심을 입은 자라 그리스도 예수께서 친히 모퉁잇돌이 되셨느니라”
       </div>
@@ -1198,10 +1202,10 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
     </section>
 
     <section class="editorial-grid">
-      <article class="lead-article">
+      <article class="lead-article" id="letters">
         <div class="kicker">이번 주일 강단 강해 및 목회 서신 | 에베소서 연속 강해 14강</div>
-        <h1 class="serif">모퉁잇돌이신 그리스도 안에서<br />함께 지어져 가는 성전</h1>
-        <p>
+        <h1 class="serif" id="video">모퉁잇돌이신 그리스도 안에서<br />함께 지어져 가는 성전</h1>
+        <p id="pdf">
           교회는 개인의 취향으로 모였다 흩어지는 사교 모임이 아니라, 그리스도의 피로 화평을 이룬 성도들이 성령 안에서 하나님이 거하실 처소로 함께 지어져 가는 언약 공동체입니다. 본문 문맥과 원어 주해, 한 주간 가정 경건회 묵상 질문을 함께 수록했습니다.
         </p>
         <div class="doc-links">
@@ -1211,10 +1215,10 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
         </div>
       </article>
 
-      <aside class="liturgy-box">
+      <aside class="liturgy-box" id="visit">
         <div>
           <h2 class="serif">주일 공예배 순서 요약</h2>
-          <ul class="liturgy-list">
+          <ul class="liturgy-list" id="hwp">
             <li><strong>예배로의 부름과 기원</strong><span>시편 95:1-7 교독</span></li>
             <li><strong>참회의 기도와 사죄 선언</strong><span>로마서 8:1-2</span></li>
             <li><strong>신앙고백과 찬송</strong><span>사도신경</span></li>
@@ -1228,7 +1232,7 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
       </aside>
     </section>
 
-    <section class="archive-box">
+    <section class="archive-box" id="expository">
       <div class="archive-head">
         <h2 class="serif">최근 성경 강해 및 교리문답 자료실</h2>
         <span>성경 권별, 주제별 검색 및 연구노트 원문 열람 지원</span>
@@ -1240,7 +1244,7 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
             <td><strong>막힌 담을 허무신 그리스도의 화평</strong> (에베소서 2:14-18)</td>
             <td style="text-align: right;"><span class="doc-pill">영상 및 원고 PDF</span></td>
           </tr>
-          <tr>
+          <tr id="catechism">
             <td><span class="book-tag">소요리문답 강설 18문</span></td>
             <td><strong>타락한 인류의 비참함과 구속자의 필요성</strong> (로마서 5:12-19)</td>
             <td style="text-align: right;"><span class="doc-pill">교리 강의안 열람</span></td>
@@ -1281,6 +1285,7 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
       --line: #DCE6F0;
       --radius: 22px;
     }
+    html { scroll-behavior: smooth; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     ::-webkit-scrollbar { display: none; }
     body {
@@ -1432,7 +1437,7 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
       </div>
 
       <div class="right-stack">
-        <div class="bento-card sky-fill">
+        <div class="bento-card sky-fill" id="visit">
           <div class="card-kicker">SUNDAY SCHEDULE</div>
           <h2>부모님과 아이가 같은 시간에 예배합니다</h2>
           <div class="time-grid">
@@ -1443,7 +1448,7 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
           </div>
         </div>
 
-        <div class="bento-card">
+        <div class="bento-card" id="sermon">
           <div class="card-kicker">1-MINUTE SERMON</div>
           <h2>먼저 달려와 안아 주시는 아버지의 집</h2>
           <p style="font-size: 14.5px; color: var(--muted);">누가복음 15장 11절~24절 | 유튜브 설교 다시 보기와 가정 식탁 대화 질문 2가지를 함께 보실 수 있습니다.</p>
@@ -1470,7 +1475,7 @@ export function buildThemeRootStyle(themeId: ChurchThemeId): string {
         <div class="cafe-highlight">화요일~토요일 오전 10:00 ~ 오후 05:00 무료 개방</div>
       </article>
 
-      <article class="bento-card">
+      <article class="bento-card" id="bulletin">
         <div class="card-kicker">BULLETIN &amp; CONTACT</div>
         <h2>주간 소식 및 오시는 길</h2>
         <div class="info-lines">

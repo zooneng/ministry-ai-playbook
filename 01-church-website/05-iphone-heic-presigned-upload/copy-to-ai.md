@@ -291,14 +291,32 @@ export async function readUploadedObjectMagicHead(
   maxBytes: number = 64,
   expectedPublicUrlPrefix?: string
 ): Promise<Buffer> {
-  if (!/^https?:\/\//i.test(publicUrl)) {
+  let targetUrl: URL;
+  try {
+    targetUrl = new URL(publicUrl);
+  } catch {
     throw new Error("유효하지 않은 스토리지 URL 형식입니다.");
   }
-  if (
-    expectedPublicUrlPrefix &&
-    !publicUrl.startsWith(expectedPublicUrlPrefix)
-  ) {
-    throw new Error("허용되지 않은 외부 스토리지 호스트 요청이 차단되었습니다.");
+  if (targetUrl.protocol !== "https:" && targetUrl.protocol !== "http:") {
+    throw new Error("유효하지 않은 스토리지 URL 형식입니다.");
+  }
+  if (expectedPublicUrlPrefix) {
+    let expectedUrl: URL;
+    try {
+      expectedUrl = new URL(expectedPublicUrlPrefix);
+    } catch {
+      throw new Error("유효하지 않은 기준 스토리지 주소 설정입니다.");
+    }
+    const basePath = expectedUrl.pathname.endsWith("/")
+      ? expectedUrl.pathname
+      : `${expectedUrl.pathname}/`;
+    const pathMatches =
+      expectedUrl.pathname === "/" ||
+      targetUrl.pathname === expectedUrl.pathname ||
+      targetUrl.pathname.startsWith(basePath);
+    if (targetUrl.origin !== expectedUrl.origin || !pathMatches) {
+      throw new Error("허용되지 않은 외부 스토리지 호스트 요청이 차단되었습니다.");
+    }
   }
   const endByte = Math.max(15, maxBytes - 1);
   const res = await fetch(publicUrl, {

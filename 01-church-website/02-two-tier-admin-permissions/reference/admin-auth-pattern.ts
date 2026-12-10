@@ -71,10 +71,22 @@ export function checkRateLimit(options: {
 }
 
 export function sanitizeRedirectNext(rawNext: string | null | undefined): string {
-  const candidate = rawNext ?? "/admin";
-  return candidate.startsWith("/") && !candidate.startsWith("//")
-    ? candidate
-    : "/admin";
+  const candidate = (rawNext ?? "").trim();
+  if (
+    !candidate.startsWith("/") ||
+    candidate.startsWith("//") ||
+    candidate.includes("\\") ||
+    /[\u0000-\u001f\u007f]/.test(candidate)
+  ) {
+    return "/admin";
+  }
+  try {
+    const parsed = new URL(candidate, "http://localhost");
+    if (parsed.origin !== "http://localhost") return "/admin";
+    return `${parsed.pathname}${parsed.search}${parsed.hash}`;
+  } catch {
+    return "/admin";
+  }
 }
 
 export function verifySameOriginRequest(request: Request): NextResponse | null {

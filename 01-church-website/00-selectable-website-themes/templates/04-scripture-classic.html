@@ -15,6 +15,7 @@
       --burgundy: #9A3412;
       --rule: #D6CFC2;
     }
+    html { scroll-behavior: smooth; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     ::-webkit-scrollbar { display: none; }
     body {
@@ -163,7 +164,7 @@
   </header>
 
   <main>
-    <section class="epigraph">
+    <section class="epigraph" id="confession">
       <div class="epigraph-text serif">
         “너희는 사도들과 선지자들의 터 위에 세우심을 입은 자라 그리스도 예수께서 친히 모퉁잇돌이 되셨느니라”
       </div>
@@ -171,10 +172,10 @@
     </section>
 
     <section class="editorial-grid">
-      <article class="lead-article">
+      <article class="lead-article" id="letters">
         <div class="kicker">이번 주일 강단 강해 및 목회 서신 | 에베소서 연속 강해 14강</div>
-        <h1 class="serif">모퉁잇돌이신 그리스도 안에서<br />함께 지어져 가는 성전</h1>
-        <p>
+        <h1 class="serif" id="video">모퉁잇돌이신 그리스도 안에서<br />함께 지어져 가는 성전</h1>
+        <p id="pdf">
           교회는 개인의 취향으로 모였다 흩어지는 사교 모임이 아니라, 그리스도의 피로 화평을 이룬 성도들이 성령 안에서 하나님이 거하실 처소로 함께 지어져 가는 언약 공동체입니다. 본문 문맥과 원어 주해, 한 주간 가정 경건회 묵상 질문을 함께 수록했습니다.
         </p>
         <div class="doc-links">
@@ -184,10 +185,10 @@
         </div>
       </article>
 
-      <aside class="liturgy-box">
+      <aside class="liturgy-box" id="visit">
         <div>
           <h2 class="serif">주일 공예배 순서 요약</h2>
-          <ul class="liturgy-list">
+          <ul class="liturgy-list" id="hwp">
             <li><strong>예배로의 부름과 기원</strong><span>시편 95:1-7 교독</span></li>
             <li><strong>참회의 기도와 사죄 선언</strong><span>로마서 8:1-2</span></li>
             <li><strong>신앙고백과 찬송</strong><span>사도신경</span></li>
@@ -201,7 +202,7 @@
       </aside>
     </section>
 
-    <section class="archive-box">
+    <section class="archive-box" id="expository">
       <div class="archive-head">
         <h2 class="serif">최근 성경 강해 및 교리문답 자료실</h2>
         <span>성경 권별, 주제별 검색 및 연구노트 원문 열람 지원</span>
@@ -213,7 +214,7 @@
             <td><strong>막힌 담을 허무신 그리스도의 화평</strong> (에베소서 2:14-18)</td>
             <td style="text-align: right;"><span class="doc-pill">영상 및 원고 PDF</span></td>
           </tr>
-          <tr>
+          <tr id="catechism">
             <td><span class="book-tag">소요리문답 강설 18문</span></td>
             <td><strong>타락한 인류의 비참함과 구속자의 필요성</strong> (로마서 5:12-19)</td>
             <td style="text-align: right;"><span class="doc-pill">교리 강의안 열람</span></td>

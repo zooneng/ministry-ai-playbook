@@ -15,6 +15,7 @@
       --teal-soft: #CCFBF1;
       --line: #E2DFD7;
     }
+    html { scroll-behavior: smooth; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     ::-webkit-scrollbar { display: none; }
     body {
@@ -147,7 +148,7 @@
   </header>
 
   <main>
-    <section class="hero-center">
+    <section class="hero-center" id="story">
       <span class="kicker">게시글이 많지 않아도 빈칸 없이 단정하게 채워지는 원페이지 구조</span>
       <h1>화려한 프로그램보다<br />한 사람의 삶과 기도를 귀히 여깁니다</h1>
       <p class="hero-desc">
@@ -188,8 +189,8 @@
       <article class="panel" id="word">
         <div>
           <div class="panel-label">이번 주 함께 나눈 말씀</div>
-          <h3>수고하고 무거운 짐 진 자들의 쉼터</h3>
-          <p>마태복음 11장 28절~30절 | 한 주간 치열한 일상을 살아낸 성도들이 그리스도의 멍에 안에서 누리는 참된 안식을 나눕니다.</p>
+          <h3 id="listen">수고하고 무거운 짐 진 자들의 쉼터</h3>
+          <p id="bulletin">마태복음 11장 28절~30절 | 한 주간 치열한 일상을 살아낸 성도들이 그리스도의 멍에 안에서 누리는 참된 안식을 나눕니다.</p>
         </div>
         <div class="panel-actions">
           <a class="btn-dark" href="#listen">설교 영상 및 음성 듣기</a>

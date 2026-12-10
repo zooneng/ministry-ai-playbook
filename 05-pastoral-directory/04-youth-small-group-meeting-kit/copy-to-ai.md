@@ -185,10 +185,13 @@ public struct SmallGroupMeetingKitData: Hashable, Codable, Sendable {
     concernAndPrayer = (try? c.decode(String.self, forKey: .concernAndPrayer)) ?? ""
   }
 
-  /// 4개 지표(E/I, S/N, F/T, J/P) 선택값을 조합해 4글자 MBTI 문자열 산출 (일부 해제 시 이전 요약값 초기화)
+  /// 4개 지표(E/I, S/N, F/T, J/P) 선택값을 조합해 유효한 4글자 MBTI 문자열 산출 (일부 해제 또는 오기재 시 초기화)
   public mutating func recomputeMBTISummary() {
     let axes = [mbtiEI, mbtiSN, mbtiFT, mbtiJP].map { $0.trimmingCharacters(in: .whitespacesAndNewlines).uppercased() }
-    if axes.allSatisfy({ $0.count == 1 }) {
+    if ["E", "I"].contains(axes[0]),
+       ["S", "N"].contains(axes[1]),
+       ["F", "T"].contains(axes[2]),
+       ["J", "P"].contains(axes[3]) {
       mbtiSummary = axes.joined()
     } else {
       mbtiSummary = ""

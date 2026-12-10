@@ -210,11 +210,20 @@ public enum CarePriorityQueueEngine {
     members: [CareMemberSummary],
     month: Int
   ) -> [(member: CareMemberSummary, day: Int)] {
-    let padded = String(format: "%02d", month)
+    guard (1...12).contains(month) else { return [] }
+    var cal = Calendar(identifier: .gregorian)
+    cal.timeZone = TimeZone(secondsFromGMT: 0) ?? .current
     var result: [(CareMemberSummary, Int)] = []
     for m in members where m.status != .transferred {
-      let parts = m.birthDate.split(separator: "-")
-      if parts.count == 3, parts[1] == padded, let day = Int(parts[2]), (1...31).contains(day) {
+      let parts = m.birthDate.trimmingCharacters(in: .whitespacesAndNewlines).split(separator: "-")
+      guard parts.count == 3,
+            let yVal = Int(parts[0]),
+            let mVal = Int(parts[1]),
+            let day = Int(parts[2]),
+            mVal == month
+      else { continue }
+      let comps = DateComponents(calendar: cal, timeZone: cal.timeZone, year: yVal, month: mVal, day: day)
+      if comps.isValidDate {
         result.append((m, day))
       }
     }

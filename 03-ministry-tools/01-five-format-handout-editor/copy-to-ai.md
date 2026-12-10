@@ -170,37 +170,69 @@ const ALLOWED_INLINE_TAGS = new Set([
 ]);
 
 export function sanitizeAllowedInlineHtml(rawHtml: string): string {
-  const withoutDangerousContainers = rawHtml.replace(
-    /<(script|iframe|object|embed|style|svg|math|form)\b[\s\S]*?<\/\1>/gi,
-    ""
-  );
+  const withoutCommentsAndContainers = rawHtml
+    .replace(/<!--[\s\S]*?(?:-->|$)/g, "")
+    .replace(
+      /<(script|iframe|object|embed|style|svg|math|form)\b[\s\S]*?(?:<\/\1>|$)/gi,
+      ""
+    );
 
-  return withoutDangerousContainers.replace(
-    /<(\/?)([a-zA-Z0-9-]+)([^>]*)>/g,
-    (_, slash: string, rawTag: string, rawAttrs: string) => {
-      const tag = rawTag.toLowerCase();
-      if (!ALLOWED_INLINE_TAGS.has(tag)) return "";
-      if (slash) return tag === "br" ? "" : `</${tag}>`;
-      if (tag === "br") return "<br />";
+  let out = "";
+  const tokenRe = /<(\/?)([a-zA-Z0-9-]+)([^>]*)>|[<>]/g;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
 
-      const safeAttrs: string[] = [];
-      if (tag === "span" || tag === "bdi") {
-        const classMatch = /\bclass\s*=\s*["']([A-Za-z0-9 _-]+)["']/i.exec(rawAttrs);
-        if (classMatch) safeAttrs.push(`class="${classMatch[1]}"`);
-        const langMatch = /\blang\s*=\s*["']([A-Za-z-]+)["']/i.exec(rawAttrs);
-        if (langMatch) safeAttrs.push(`lang="${langMatch[1]}"`);
-        const dirMatch = /\bdir\s*=\s*["'](ltr|rtl|auto)["']/i.exec(rawAttrs);
-        if (dirMatch) safeAttrs.push(`dir="${dirMatch[1].toLowerCase()}"`);
-      } else if (tag === "a") {
-        const hrefMatch = /\bhref\s*=\s*["']([^"']+)["']/i.exec(rawAttrs);
-        const rawHref = (hrefMatch?.[1] ?? "").trim();
-        if (/^(?:https?:\/\/|mailto:|\/(?!\/))/i.test(rawHref) && !/[\s<>]/.test(rawHref)) {
-          safeAttrs.push(`href="${rawHref}"`, 'rel="noopener noreferrer"');
-        }
-      }
-      return safeAttrs.length > 0 ? `<${tag} ${safeAttrs.join(" ")}>` : `<${tag}>`;
+  while ((match = tokenRe.exec(withoutCommentsAndContainers)) !== null) {
+    out += withoutCommentsAndContainers.slice(lastIndex, match.index);
+    lastIndex = tokenRe.lastIndex;
+
+    const full = match[0];
+    if (full === "<") {
+      out += "&lt;";
+      continue;
     }
-  );
+    if (full === ">") {
+      out += "&gt;";
+      continue;
+    }
+
+    const slash = match[1] ?? "";
+    const tag = (match[2] ?? "").toLowerCase();
+    const rawAttrs = match[3] ?? "";
+
+    if (!ALLOWED_INLINE_TAGS.has(tag)) continue;
+    if (slash) {
+      if (tag !== "br") out += `</${tag}>`;
+      continue;
+    }
+    if (tag === "br") {
+      out += "<br />";
+      continue;
+    }
+
+    const safeAttrs: string[] = [];
+    if (tag === "span" || tag === "bdi") {
+      const classMatch = /\bclass\s*=\s*["']([A-Za-z0-9 _-]+)["']/i.exec(rawAttrs);
+      if (classMatch) safeAttrs.push(`class="${classMatch[1]}"`);
+      const langMatch = /\blang\s*=\s*["']([A-Za-z-]+)["']/i.exec(rawAttrs);
+      if (langMatch) safeAttrs.push(`lang="${langMatch[1]}"`);
+      const dirMatch = /\bdir\s*=\s*["'](ltr|rtl|auto)["']/i.exec(rawAttrs);
+      if (dirMatch) safeAttrs.push(`dir="${dirMatch[1].toLowerCase()}"`);
+    } else if (tag === "a") {
+      const hrefMatch = /\bhref\s*=\s*["']([^"']+)["']/i.exec(rawAttrs);
+      const rawHref = (hrefMatch?.[1] ?? "").trim();
+      if (
+        /^(?:https?:\/\/|mailto:|\/(?![/\\]))/i.test(rawHref) &&
+        !/[\s<>\\]/.test(rawHref)
+      ) {
+        safeAttrs.push(`href="${rawHref}"`, 'rel="noopener noreferrer"');
+      }
+    }
+    out += safeAttrs.length > 0 ? `<${tag} ${safeAttrs.join(" ")}>` : `<${tag}>`;
+  }
+
+  out += withoutCommentsAndContainers.slice(lastIndex);
+  return out;
 }
 ```
 

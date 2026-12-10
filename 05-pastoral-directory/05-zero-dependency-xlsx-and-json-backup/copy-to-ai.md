@@ -109,7 +109,14 @@ public enum NativeOpenXmlWorkbookBuilder {
     out.reserveCapacity(raw.count)
     for scalar in raw.unicodeScalars {
       let v = scalar.value
-      guard v == 0x09 || v == 0x0A || v == 0x0D || v >= 0x20 else { continue }
+      let isValidXmlChar =
+        v == 0x09 ||
+        v == 0x0A ||
+        v == 0x0D ||
+        (0x20...0xD7FF).contains(v) ||
+        (0xE000...0xFFFD).contains(v) ||
+        (0x10000...0x10FFFF).contains(v)
+      guard isValidXmlChar else { continue }
       switch scalar {
       case "&": out.append("&amp;")
       case "<": out.append("&lt;")

@@ -46,12 +46,25 @@ export function sanitizePopupHref(raw?: string): {
   readonly external: boolean;
 } | null {
   const trimmed = raw?.trim() ?? "";
-  if (!trimmed) return null;
+  if (
+    !trimmed ||
+    trimmed.includes("\\") ||
+    /[\u0000-\u001f\u007f]/.test(trimmed)
+  ) {
+    return null;
+  }
   if (trimmed.startsWith("/") && !trimmed.startsWith("//")) {
     return { href: trimmed, external: false };
   }
   if (trimmed.startsWith("https://") || trimmed.startsWith("http://")) {
-    return { href: trimmed, external: true };
+    try {
+      const parsed = new URL(trimmed);
+      if (parsed.protocol === "https:" || parsed.protocol === "http:") {
+        return { href: parsed.href, external: true };
+      }
+    } catch {
+      return null;
+    }
   }
   return null;
 }

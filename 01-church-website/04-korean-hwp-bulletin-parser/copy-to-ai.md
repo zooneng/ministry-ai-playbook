@@ -295,9 +295,7 @@ function decodeHwpParaText(rec: Buffer): string {
     }
     if (HWP5_EXTENDED_CONTROLS.has(code)) {
       if (code === 9) chars.push("  ");
-      if (i + 7 < wordCount && rec.readUInt16LE((i + 7) * 2) === code) {
-        i += 7;
-      }
+      i = Math.min(wordCount - 1, i + 7);
       continue;
     }
     if (code === 24) {
@@ -611,10 +609,13 @@ export function redactBulletinPersonalData(
   options?: { readonly maskPhoneNumbers?: boolean }
 ): string {
   const maskPhones = options?.maskPhoneNumbers ?? true;
-  let safe = line.replace(/\b(\d{6})\s*-\s*([1-4]\d{6})\b/g, "$1-*******");
+  let safe = line.replace(
+    /(?<!\d)(\d{6})\s*-\s*([1-4]\d{6})(?!\d)/g,
+    "$1-*******"
+  );
   if (maskPhones) {
     safe = safe.replace(
-      /\b(01[016789])\s*[-.]?\s*(\d{3,4})\s*[-.]?\s*(\d{4})\b/g,
+      /(?<!\d)(01[016789])\s*[-.]?\s*(\d{3,4})\s*[-.]?\s*(\d{4})(?!\d)/g,
       "$1-****-$3"
     );
   }

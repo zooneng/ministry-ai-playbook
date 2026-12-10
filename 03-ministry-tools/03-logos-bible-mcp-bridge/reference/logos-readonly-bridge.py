@@ -7,8 +7,10 @@ macOS Logos Bible Software (v55+) 읽기 전용 SQLite 색인 연결,
 
 from __future__ import annotations
 
+import os
 import sqlite3
 import subprocess
+import sys
 import urllib.parse
 from pathlib import Path
 from typing import Dict, Final, List, Optional, Tuple
@@ -51,11 +53,24 @@ def connect_logos_db_readonly(db_path: Path) -> sqlite3.Connection:
 
 
 def discover_logos_catalog_db() -> Optional[Path]:
-    support_root = Path.home() / "Library/Application Support/Logos4/Data"
-    if not support_root.is_dir():
-        return None
-    matches = sorted(support_root.glob("*/LibraryCatalog/catalog.db"))
-    return matches[0] if matches else None
+    candidate_roots: List[Path] = []
+    if sys.platform == "win32":
+        local_app_data = os.environ.get("LOCALAPPDATA", "").strip()
+        win_base = Path(local_app_data) if local_app_data else (Path.home() / "AppData" / "Local")
+        candidate_roots.extend([win_base / "Logos" / "Data", win_base / "Logos4" / "Data"])
+    else:
+        candidate_roots.extend(
+            [
+                Path.home() / "Library/Application Support/Logos4/Data",
+                Path.home() / "Library/Application Support/Logos/Data",
+            ]
+        )
+    for support_root in candidate_roots:
+        if support_root.is_dir():
+            matches = sorted(support_root.glob("*/LibraryCatalog/catalog.db"))
+            if matches:
+                return matches[0]
+    return None
 
 
 def search_owned_commentaries(keyword: str, limit: int = 20) -> List[Dict[str, str]]:
@@ -91,7 +106,12 @@ def open_logos_passage_guide(osis_ref: str) -> None:
     ):
         raise ValueError("유효하지 않은 성경 장절 참조 형식입니다.")
     safe_ref = urllib.parse.quote(cleaned)
-    subprocess.run(
-        ["open", "--", f"logos4:PassageGuide;ref=Bible.{safe_ref}"],
-        check=True,
-    )
+    target_uri = f"logos4:PassageGuide;ref=Bible.{safe_ref}"
+    if sys.platform == "win32":
+        startfile = getattr(os, "startfile", None)
+        if callable(startfile):
+            startfile(target_uri)
+            return
+    opener = "open" if sys.platform == "darwin" else "xdg-open"
+    cmd = [opener, "--", target_uri] if opener == "open" else [opener, target_uri]
+    subprocess.run(cmd, check=True)

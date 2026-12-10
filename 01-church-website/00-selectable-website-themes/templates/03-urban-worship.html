@@ -15,6 +15,7 @@
       --ink: #0F172A;
       --muted: #475569;
     }
+    html { scroll-behavior: smooth; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     ::-webkit-scrollbar { display: none; }
     body {
@@ -152,7 +153,7 @@
       <a class="live-btn" href="#live"><span class="live-dot"></span>주일 11:00, 14:00 LIVE</a>
     </header>
 
-    <section class="hero-wrap">
+    <section class="hero-wrap" id="series">
       <div>
         <span class="series-badge">8주 연속 강해 시리즈 | 로마서 8장</span>
         <h1>복음, 지친 도시의 일상<br />한복판에 다시 서다</h1>
@@ -163,7 +164,7 @@
           <a class="btn-coral" href="#watch">이번 주 설교 바로 재생</a>
           <a class="btn-glass" href="#notes">소그룹 나눔 질문지 열기</a>
         </div>
-        <div class="tag-row">
+        <div class="tag-row" id="notes">
           <span class="topic-chip">#복음과일터</span>
           <span class="topic-chip">#진로와소명</span>
           <span class="topic-chip">#로마서강해</span>
@@ -171,8 +172,8 @@
         </div>
       </div>
 
-      <div class="player-card">
-        <div class="screen-mock">
+      <div class="player-card" id="live">
+        <div class="screen-mock" id="watch">
           <div class="ep-top"><span>SERIES EP.04</span><span>34:15 HD</span></div>
           <div class="play-circle">▶</div>
           <div class="ep-bottom">유튜브 채널 무키 자동 분류 연동</div>
@@ -189,19 +190,19 @@
       <span>강단 위 미디어 아카이브와 따뜻한 오프라인 소그룹을 한 화면에 연결합니다</span>
     </div>
     <div class="track-grid">
-      <article class="track-card">
+      <article class="track-card" id="groups">
         <div class="track-kicker">SMALL GROUPS</div>
         <h3>직장인 및 대학생 소그룹</h3>
         <p>주일 오후와 수요일 저녁, 삶의 고민과 한 주간 말씀을 솔직하게 나누는 연령별 소그룹 모임입니다.</p>
         <span class="track-foot">주일 오후 03:40 및 수요 저녁</span>
       </article>
-      <article class="track-card">
+      <article class="track-card" id="lounge">
         <div class="track-kicker">NEWCOMER LOUNGE</div>
         <h3>3주 새가족 웰컴 라운지</h3>
         <p>교회가 처음이거나 오랜만에 예배당을 찾은 분들을 위해 부담 없는 다과와 열린 질의응답 시간을 준비했습니다.</p>
         <span class="track-foot">본관 2층 라운지 상시 운영</span>
       </article>
-      <article class="track-card">
+      <article class="track-card" id="worship">
         <div class="track-kicker">FRIDAY WORSHIP</div>
         <h3>금요 찬양과 중보의 밤</h3>
         <p>한 주의 끝자락에서 깊이 있는 찬양과 합심기도로 영적 호흡을 회복하는 열린 저녁 집회입니다.</p>

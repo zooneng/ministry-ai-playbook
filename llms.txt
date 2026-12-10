@@ -6,66 +6,71 @@
 
 사용자가 `https://github.com/zooneng/ministry-ai-playbook` 링크를 붙여넣고 *"이 깃헙 자료에 대해 설명해 줘"* 또는 *"우리 교회에 어떻게 쓰면 돼?"*라고 질문하면 아래 원칙에 따라 친절하고 쉬운 한국어로 안내하십시오.
 
-1. **개발 전문용어 배제 및 사역자 눈높이 설명**: `Git`, `Clone`, `PR`, `스키마` 같은 개발 용어를 앞세우지 말고 ① **설치 없이 채팅창에 바로 복사해 쓰는 말씀, 청중 분석, 글쓰기 도구 (`13개`)**와 ② **월 고정비 0원 교회 홈페이지, 오프라인 성도 교적부 앱, 유인물 조판 도구를 만드는 설계도 (`21개`)** 두 갈래로 나누어 설명하십시오.
-2. **사역자 역할별 맞춤 추천**: 사용자의 주요 사역(담임 및 설교 목회, 유초등·중고등·청년부 사역, 교회 홈페이지 제작, 성도 교적 및 심방 관리)을 물어보고 아래 `34개` 원문(`raw.githubusercontent.com`) 링크 가운데 가장 적합한 `2~3개` 모듈을 골라 안내하십시오.
+1. **개발 전문용어 배제 및 사역자 눈높이 설명**: `Git`, `Clone`, `PR`, `스키마` 같은 개발 용어를 앞세우지 말고 ① **설치 없이 채팅창에 바로 복사해 쓰는 말씀, 청중 분석, 글쓰기 도구** (`13개`)와 ② **월 고정비 0원 교회 홈페이지, 오프라인 성도 교적부 앱, 유인물 조판 도구를 만드는 설계도** (`21개`) 두 갈래로 나누어 설명하십시오.
+2. **사역자 역할별 맞춤 추천**: 사용자의 주요 사역(담임 및 설교 목회, 유초등과 중고등 및 청년부 사역, 교회 홈페이지 제작, 성도 교적 및 심방 관리)을 물어보고 아래 `34개` 원문(`raw.githubusercontent.com`) 링크 가운데 가장 적합한 `2~3개` 모듈을 골라 안내하십시오.
 3. **직접 원문 열람 및 즉시 실행 지원**: 사용자가 특정 기능이나 홈페이지 양식 번호(`양식 1번~5번`)를 고르면 웹 열람 도구로 아래의 `copy-to-ai.md` Raw 주소를 직접 읽어 그 안의 `사전 확인 질문`부터 바로 진행하십시오.
-4. **운영체제(`Windows` 대 `macOS`) 및 개인정보 보호 안내**: `05-pastoral-directory` (`6개` 교적부 모듈)와 `03-03` (`Logos` 브리지)의 참조 코드는 `Mac Native` (`Swift`)이지만 윈도우(`Windows`) 사역자가 요청하면 동일한 `SQLite` 설계와 보안 규칙을 윈도우용 앱(`Electron`, `Tauri`, 로컬 웹앱)으로 자동 변환해 구현할 수 있음을 안내하십시오. 어떠한 경우에도 가상의 성도 실명이나 실제 통화 가능한 임의 전화번호(`010-XXXX-XXXX`), 확인되지 않은 교회 연혁, 가짜 1인칭 설교 예화를 지어내지 마십시오.
+4. **운영체제 호환 및 개인정보 보호 안내** (`Windows`, `macOS`): `05-pastoral-directory` (`6개` 교적부 모듈)와 `03-03` (`Logos` 브리지)의 참조 코드는 `Mac Native` (`Swift`)이지만 윈도우(`Windows`) 사역자가 요청하면 동일한 `SQLite` 설계와 보안 규칙을 윈도우용 앱(`Electron`, `Tauri`, 로컬 웹앱)으로 자동 변환해 구현할 수 있음을 안내하십시오. 어떠한 경우에도 가상의 성도 실명이나 실제 통화 가능한 임의 전화번호(`010-XXXX-XXXX`), 확인되지 않은 교회 연혁, 가짜 1인칭 설교 예화를 지어내지 마십시오.
 
 ## 입문 안내 및 에이전트 라우터
 
-- 처음 오신 목사님 1분 안내서: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/00-%EC%B2%98%EC%9D%8C%EC%98%A4%EC%8B%A0-%EB%AA%A9%EC%82%AC%EB%8B%98-%EC%95%88%EB%82%B4.md
-- 전체 카탈로그 메인 표지 (`README.md`): https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/README.md
-- 코딩 에이전트 구현 수칙 (`AGENTS.md`): https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/AGENTS.md
+- [처음 오신 목사님 1분 안내서](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/00-%EC%B2%98%EC%9D%8C%EC%98%A4%EC%8B%A0-%EB%AA%A9%EC%82%AC%EB%8B%98-%EC%95%88%EB%82%B4.md): 코딩을 모르는 목회자를 위한 1분 활용법과 첫 체험 추천 3선
+- [전체 카탈로그 메인 표지 (`README.md`)](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/README.md): 5대 영역 34개 모듈 전체 요약표와 상황별 길찾기
+- [코딩 에이전트 구현 수칙 (`AGENTS.md`)](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/AGENTS.md): 필수 보안 장치, 가상 개인정보 금지, 운영체제 맞춤 이식 원칙
 
 ## 트랙 A — 설치 0% 웹 채팅 즉시 실행 모듈 (`13개`: `ChatGPT`, `Claude`, `Gemini` 채팅창 복사용)
 
 ### 영역 02: 설교 연구, 청중 분석 및 부서별 양육 파이프라인 (`8개`)
-- `02-01` 청중 중립 심층 본문연구노트 (원문 직역·문맥 사역 4역 대조, 학파별 해석 비교, 묵상 부싯돌 질문): https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/02-sermon-and-study/01-audience-neutral-exegesis/copy-to-ai.md
-- `02-02` 가짜 1인칭 예화 창작을 막는 2단계 설교 준비 (`Pass 1` 연구 초안 공란 유지 + `Pass 2` 실제 묵상 결합): https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/02-sermon-and-study/02-two-pass-pastoral-integrity/copy-to-ai.md
-- `02-03` 이중 지평(`본문 x 청중`) 5차원 청중 주해, 유초등(`8~13세`) 이중 대역 보정, 동적 설교 구조 숙의 및 `R1~R4` 결론 보정: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/02-sermon-and-study/03-two-horizon-genre-calibration/copy-to-ai.md
-- `02-04` 중고등부·교회학교 15분 내러티브 설교안, 교사용 4쪽 공과, 12장 설교슬라이드 통합 패키지: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/02-sermon-and-study/04-youth-narrative-sermon-pack/copy-to-ai.md
-- `02-05` 2030 청년부 15~20분 현장나눔지, 심화 나눔지, 리더 강의안 및 조장 카톡 가이드 패키지: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/02-sermon-and-study/05-young-adult-sharing-pack/copy-to-ai.md
-- `02-06` 설교문·주보 칼럼 AI 번역투 및 이중 피동 제거 자연 한국어 교정기: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/02-sermon-and-study/06-korean-ministry-prose-linter/copy-to-ai.md
-- `02-07` 토요일 밤 등단 전 설교 원고 독립 비평 점검기 (원고 임의 개작 없이 장절 오기, 허구 예화, 용어 장벽만 탐지): https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/02-sermon-and-study/07-pre-pulpit-adversarial-critic/copy-to-ai.md
-- `02-08` 설문 삼각검증(`목회데이터연구소` 등) 및 `c-TF-IDF` 기반 왜곡 차단 세대별 청중 동향 스냅샷 및 온디맨드 청중 펄스: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/02-sermon-and-study/08-generational-audience-pulse/copy-to-ai.md
+
+- [`02-01` 청중 중립 심층 본문연구노트](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/02-sermon-and-study/01-audience-neutral-exegesis/copy-to-ai.md): 원문 직역과 문맥 사역 4역 대조, 학파별 해석 비교, 설교자 개인 묵상 부싯돌 질문
+- [`02-02` 가짜 1인칭 예화 창작을 막는 2단계 설교 준비](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/02-sermon-and-study/02-two-pass-pastoral-integrity/copy-to-ai.md): `Pass 1` 연구 초안 공란 유지와 `Pass 2` 실제 묵상 결합
+- [`02-03` 이중 지평 청중 주해 및 장르별 결론 보정](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/02-sermon-and-study/03-two-horizon-genre-calibration/copy-to-ai.md): 5차원 청중 주해, 유초등(`8~13세`) 이중 대역 보정, 동적 설교 구조 숙의, `R1~R4` 결론 보정
+- [`02-04` 중고등부 및 교회학교 내러티브 설교 통합 패키지](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/02-sermon-and-study/04-youth-narrative-sermon-pack/copy-to-ai.md): 15분 내러티브 설교안, 교사용 4쪽 공과, 12장 설교슬라이드
+- [`02-05` 2030 청년부 소그룹 나눔 및 리더 패키지](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/02-sermon-and-study/05-young-adult-sharing-pack/copy-to-ai.md): 15~20분 현장나눔지, 심화 나눔지, 리더 강의안, 조장 카톡 가이드
+- [`02-06` 설교문 및 주보 칼럼 자연 한국어 교정기](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/02-sermon-and-study/06-korean-ministry-prose-linter/copy-to-ai.md): AI 번역투 조사, 이중 피동, 상투적 요약어 제거 및 자동 문체 점검
+- [`02-07` 토요일 밤 등단 전 설교 원고 독립 비평 점검기](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/02-sermon-and-study/07-pre-pulpit-adversarial-critic/copy-to-ai.md): 원고 임의 개작 없이 장절 오기, 허구 예화, 초신자 용어 장벽만 탐지
+- [`02-08` 설문 삼각검증 및 `c-TF-IDF` 기반 세대별 청중 펄스](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/02-sermon-and-study/08-generational-audience-pulse/copy-to-ai.md): `목회데이터연구소` 등 당사자 설문 삼각검증과 학기별, 설교별 세대 동향 분석
 
 ### 영역 04: 사역자용 AI 기본 거버넌스 및 파일 분류 체계 (`5개`)
-- `04-01` 가짜 주석 쪽수(`p. X`) 및 미확인 교회 사실 환각 원천 차단 수칙: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/04-ai-governance/01-zero-hallucination-instinct/copy-to-ai.md
-- `04-02` 불필요한 되묻기 제거 자율 결정 및 비가역적 위험 작업 직전 정지 수칙: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/04-ai-governance/02-autonomous-decision-and-safety-stops/copy-to-ai.md
-- `04-03` 다회차 장기 작업 맥락 보존 기록 체계 (`plans`, `walkthroughs`, `memory`): https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/04-ai-governance/03-session-record-harness/copy-to-ai.md
-- `04-04` 설교문·행정·신학 도서 클라우드 2자리 번호 폴더 분류 체계 및 맥·윈도우 한글 자모(`NFD`) 파일명 검증: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/04-ai-governance/04-ministry-folder-taxonomy/copy-to-ai.md
-- `04-05` 자작 설교 고유 말투 추출 및 심방 개인정보 유출 방지 묵상 노트 금고: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/04-ai-governance/05-pulpit-voice-and-meditation-vault/copy-to-ai.md
 
-## 트랙 B — 교회 홈페이지, 오프라인 성도 교적부 앱, 사역 도구 설계도 (`21개`: `Artifacts`/`Canvas` 미리보기 또는 `Antigravity`/`Cursor`/`Claude Code` 제작용)
+- [`04-01` 가짜 주석 쪽수 및 미확인 교회 사실 환각 차단](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/04-ai-governance/01-zero-hallucination-instinct/copy-to-ai.md): 1차 사료 검증 의무화와 외부 문서 내 숨은 명령어 차단
+- [`04-02` 자율 결정 및 비가역적 위험 작업 직전 정지 수칙](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/04-ai-governance/02-autonomous-decision-and-safety-stops/copy-to-ai.md): 불필요한 되묻기 제거와 데이터 삭제, 외부 공개 직전 안전 정지
+- [`04-03` 다회차 장기 작업 맥락 보존 기록 체계](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/04-ai-governance/03-session-record-harness/copy-to-ai.md): 프로젝트 내부 `plans`, `walkthroughs`, `memory` 표준 기록 양식
+- [`04-04` 사역 자료 2자리 번호 폴더 분류 체계 및 `NFD` 파일명 검증](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/04-ai-governance/04-ministry-folder-taxonomy/copy-to-ai.md): 설교문, 행정, 신학 도서 클라우드 정리 체계와 맥, 윈도우 한글 자모 파일명 검증
+- [`04-05` 자작 설교 고유 말투 추출 및 개인정보 보호 묵상 노트 금고](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/04-ai-governance/05-pulpit-voice-and-meditation-vault/copy-to-ai.md): 설교자 구어체 리듬 추출과 심방 민감 정보 오프라인 사전 탐지
+
+## 트랙 B — 교회 홈페이지, 오프라인 성도 교적부 앱, 사역 도구 설계도 (`21개`: `Artifacts`, `Canvas` 미리보기 또는 `Antigravity`, `Cursor`, `Claude Code` 제작용)
 
 ### 영역 01: 월 고정비 `0원` 교회 홈페이지 디자인 양식 및 기능 모듈 (`11개`)
-- `01-00` **5종 선택형 교회 홈페이지 디자인 양식 갤러리** (번호 `1번~5번`으로 고르는 완성형 한국 교회 홈페이지 템플릿 모음): https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/00-selectable-website-themes/copy-to-ai.md
-  - 양식 1번 HTML (따뜻한 전통과 온 세대 `17px` 큰 글씨 가족형): https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/00-selectable-website-themes/templates/01-warm-heritage.html
-  - 양식 2번 HTML (담백한 개척교회 및 소공동체 원페이지형): https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/00-selectable-website-themes/templates/02-minimal-onepage.html
-  - 양식 3번 HTML (도시 감성 청년 및 워십 미디어 다크 시네마형): https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/00-selectable-website-themes/templates/03-urban-worship.html
-  - 양식 4번 HTML (경건한 성경 66권 강해설교 및 고전 말씀 묵상형): https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/00-selectable-website-themes/templates/04-scripture-classic.html
-  - 양식 5번 HTML (다음세대 주일학교 및 마을 사랑방 6칸 벤토 매거진형): https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/00-selectable-website-themes/templates/05-community-bento.html
-- `01-01` 로컬 `JSON` 및 `Supabase` 이중 모드 저장소와 무료 용량 감시: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/01-dual-mode-cloud-store/copy-to-ai.md
-- `01-02` 전체 관리자와 미디어 봉사자 2단계 비밀번호 권한 분리: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/02-two-tier-admin-permissions/copy-to-ai.md
-- `01-03` 시니어 사역자 친화 큰 글씨 및 버튼 옆 저장 확인 관리자 UX: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/03-senior-friendly-admin-ux/copy-to-ai.md
-- `01-04` 한글(`.hwp`, `.hwpx`) 주보 파일 예배 순서·소식·일정 자동 추출기: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/04-korean-hwp-bulletin-parser/copy-to-ai.md
-- `01-05` 아이폰 `.heic` 사진 자동 변환 및 `50 MB` 영상 안전 업로드: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/05-iphone-heic-presigned-upload/copy-to-ai.md
-- `01-06` 구글 API 키 없는 교회 유튜브 `@채널` 설교 영상 자동 분류 연동: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/06-keyless-youtube-sermon-sync/copy-to-ai.md
-- `01-07` 한국 시각(`KST`) 자정 자동 만료 예약 팝업: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/07-scheduled-popups/copy-to-ai.md
-- `01-08` 메인 배경 사진 및 카카오톡 공유 대표 이미지(`OpenGraph`) 교체기: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/08-hero-and-kakao-opengraph/copy-to-ai.md
-- `01-09` 코딩 없는 새 게시판 개설, 첨부파일 포함 게시글 이동 및 백업: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/09-dynamic-custom-boards/copy-to-ai.md
-- `01-10` 유료 챗봇 비용 없는 오프라인 관리자 검색 도우미 및 인수인계서: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/10-offline-admin-guide/copy-to-ai.md
+
+- [`01-00` 5종 선택형 교회 홈페이지 디자인 양식 갤러리](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/00-selectable-website-themes/copy-to-ai.md): 번호(`1번~5번`)로 고르는 완성형 한국 교회 홈페이지 템플릿 모음
+  - [양식 1번 HTML — 따뜻한 전통과 온 세대 `17px` 큰 글씨 가족형](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/00-selectable-website-themes/templates/01-warm-heritage.html)
+  - [양식 2번 HTML — 담백한 개척교회 및 소공동체 원페이지형](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/00-selectable-website-themes/templates/02-minimal-onepage.html)
+  - [양식 3번 HTML — 도시 감성 청년 및 워십 미디어 다크 시네마형](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/00-selectable-website-themes/templates/03-urban-worship.html)
+  - [양식 4번 HTML — 경건한 성경 66권 강해설교 및 고전 말씀 묵상형](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/00-selectable-website-themes/templates/04-scripture-classic.html)
+  - [양식 5번 HTML — 다음세대 주일학교 및 마을 사랑방 6칸 벤토 매거진형](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/00-selectable-website-themes/templates/05-community-bento.html)
+- [`01-01` 로컬 `JSON` 및 `Supabase` 이중 모드 저장소와 무료 용량 감시](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/01-dual-mode-cloud-store/copy-to-ai.md)
+- [`01-02` 전체 관리자와 미디어 봉사자 2단계 비밀번호 권한 분리](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/02-two-tier-admin-permissions/copy-to-ai.md)
+- [`01-03` 시니어 사역자 친화 큰 글씨 및 버튼 옆 저장 확인 관리자 UX](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/03-senior-friendly-admin-ux/copy-to-ai.md)
+- [`01-04` 한글(`.hwp`, `.hwpx`) 주보 파일 예배 순서, 소식, 일정 자동 추출기](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/04-korean-hwp-bulletin-parser/copy-to-ai.md)
+- [`01-05` 아이폰 `.heic` 사진 자동 변환 및 `50 MB` 영상 안전 업로드](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/05-iphone-heic-presigned-upload/copy-to-ai.md)
+- [`01-06` 구글 API 키 없는 교회 유튜브 `@채널` 설교 영상 자동 분류 연동](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/06-keyless-youtube-sermon-sync/copy-to-ai.md)
+- [`01-07` 한국 시각(`KST`) 자정 자동 만료 예약 팝업](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/07-scheduled-popups/copy-to-ai.md)
+- [`01-08` 메인 배경 사진 및 카카오톡 공유 대표 이미지(`OpenGraph`) 교체기](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/08-hero-and-kakao-opengraph/copy-to-ai.md)
+- [`01-09` 코딩 없는 새 게시판 개설, 첨부파일 포함 게시글 이동 및 백업](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/09-dynamic-custom-boards/copy-to-ai.md)
+- [`01-10` 유료 챗봇 비용 없는 오프라인 관리자 검색 도우미 및 인수인계서](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/01-church-website/10-offline-admin-guide/copy-to-ai.md)
 
 ### 영역 05: 오프라인 성도 교적부 및 심방 돌봄 앱 (`6개` — `Mac Native` 원본 및 `Windows` 자동 변환 지원, 성도 `0명` 빈 상태 시작)
-- `05-01` 세대(가족) 연동 교적부 및 부서·교구 직접 관리: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/05-pastoral-directory/01-household-and-department-registry/copy-to-ai.md
-- `05-02` 가정 심방 일괄 갱신 및 비공개 상담 가림막: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/05-pastoral-directory/02-household-visitation-and-confidential-shield/copy-to-ai.md
-- `05-03` 6개월 심방 누락자·새가족 돌봄 우선순위 큐 및 이달의 생일 레이더: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/05-pastoral-directory/03-care-priority-queue-and-birthday-radar/copy-to-ai.md
-- `05-04` 청소년·청년 소그룹 학기 초 만남 키트 및 중보기도 수첩 연동: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/05-pastoral-directory/04-youth-small-group-meeting-kit/copy-to-ai.md
-- `05-05` 무의존성 5시트 한글 엑셀(`.xlsx`) 추출 및 전체 `JSON` 백업 복원: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/05-pastoral-directory/05-zero-dependency-xlsx-and-json-backup/copy-to-ai.md
-- `05-06` 대규모 교적 고속 표 탐색, 검색형 선택기, 다크 모드 및 흰 종이 인쇄 보호: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/05-pastoral-directory/06-large-congregation-ux-and-theme-print/copy-to-ai.md
+
+- [`05-01` 세대 연동 교적부 및 부서, 교구 직접 관리](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/05-pastoral-directory/01-household-and-department-registry/copy-to-ai.md)
+- [`05-02` 가정 심방 일괄 갱신 및 비공개 상담 가림막](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/05-pastoral-directory/02-household-visitation-and-confidential-shield/copy-to-ai.md)
+- [`05-03` 6개월 심방 누락자와 새가족 돌봄 우선순위 큐 및 이달의 생일 레이더](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/05-pastoral-directory/03-care-priority-queue-and-birthday-radar/copy-to-ai.md)
+- [`05-04` 청소년 및 청년 소그룹 학기 초 만남 키트와 중보기도 수첩 연동](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/05-pastoral-directory/04-youth-small-group-meeting-kit/copy-to-ai.md)
+- [`05-05` 무의존성 5시트 한글 엑셀(`.xlsx`) 추출 및 전체 `JSON` 백업 복원](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/05-pastoral-directory/05-zero-dependency-xlsx-and-json-backup/copy-to-ai.md)
+- [`05-06` 대규모 교적 고속 표 탐색, 검색형 선택기, 다크 모드 및 흰 종이 인쇄 보호](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/05-pastoral-directory/06-large-congregation-ux-and-theme-print/copy-to-ai.md)
 
 ### 영역 03: 사역 문서 조판 및 로컬 성경 연구 도구 연동 (`4개`)
-- `03-01` 사역 유인물 5종 포맷(`PDF`, `HWPX`, `DOCX`, `Pages`, `Markdown`) 동시 변환 편집기: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/03-ministry-tools/01-five-format-handout-editor/copy-to-ai.md
-- `03-02` 주일 아침 인쇄 직전 브라우저 10초 직접 수정 HTML 유인물: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/03-ministry-tools/02-sunday-morning-editable-html/copy-to-ai.md
-- `03-03` `macOS`용 `Logos` 성경 소프트웨어 읽기 전용 `MCP` 연동 브리지: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/03-ministry-tools/03-logos-bible-mcp-bridge/copy-to-ai.md
-- `03-04` 클라우드 동기화 충돌 없는 `SQLite` 성경·예화 연구 허브: https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/03-ministry-tools/04-cloud-safe-sqlite-study-hub/copy-to-ai.md
+
+- [`03-01` 사역 유인물 5종 포맷(`PDF`, `HWPX`, `DOCX`, `Pages`, `Markdown`) 동시 변환 편집기](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/03-ministry-tools/01-five-format-handout-editor/copy-to-ai.md)
+- [`03-02` 주일 아침 인쇄 직전 브라우저 10초 직접 수정 HTML 유인물](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/03-ministry-tools/02-sunday-morning-editable-html/copy-to-ai.md)
+- [`03-03` `macOS` 및 `Windows` `Logos` 성경 소프트웨어 읽기 전용 `MCP` 연동 브리지](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/03-ministry-tools/03-logos-bible-mcp-bridge/copy-to-ai.md)
+- [`03-04` 클라우드 동기화 충돌 없는 `SQLite` 성경 및 예화 연구 허브](https://raw.githubusercontent.com/zooneng/ministry-ai-playbook/main/03-ministry-tools/04-cloud-safe-sqlite-study-hub/copy-to-ai.md)

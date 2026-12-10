@@ -209,13 +209,19 @@ public struct SearchableMemberPopoverPicker: View {
 
   private var filtered: [ScaleMemberItem] {
     let q = query.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+    let qDigits = q.filter(\.isNumber)
     return members.filter { m in
       if departmentFilter != "전체" && m.department != departmentFilter { return false }
       if q.isEmpty { return true }
-      let hay = [m.name, m.office, m.department, m.cellGroup, m.phone, m.householdName ?? ""]
+      let phoneDigits = m.phone.filter(\.isNumber)
+      let hay = [m.name, m.office, m.department, m.cellGroup, m.phone, phoneDigits, m.householdName ?? ""]
         .joined(separator: " ")
         .lowercased()
-      return hay.contains(q)
+      if hay.contains(q) { return true }
+      if !qDigits.isEmpty && q.allSatisfy({ $0.isNumber || $0 == "-" || $0 == " " }) {
+        return phoneDigits.contains(qDigits)
+      }
+      return false
     }
   }
 

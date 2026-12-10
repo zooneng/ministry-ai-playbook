@@ -18,6 +18,7 @@
       --line: #DCE6F0;
       --radius: 22px;
     }
+    html { scroll-behavior: smooth; }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     ::-webkit-scrollbar { display: none; }
     body {
@@ -169,7 +170,7 @@
       </div>
 
       <div class="right-stack">
-        <div class="bento-card sky-fill">
+        <div class="bento-card sky-fill" id="visit">
           <div class="card-kicker">SUNDAY SCHEDULE</div>
           <h2>부모님과 아이가 같은 시간에 예배합니다</h2>
           <div class="time-grid">
@@ -180,7 +181,7 @@
           </div>
         </div>
 
-        <div class="bento-card">
+        <div class="bento-card" id="sermon">
           <div class="card-kicker">1-MINUTE SERMON</div>
           <h2>먼저 달려와 안아 주시는 아버지의 집</h2>
           <p style="font-size: 14.5px; color: var(--muted);">누가복음 15장 11절~24절 | 유튜브 설교 다시 보기와 가정 식탁 대화 질문 2가지를 함께 보실 수 있습니다.</p>
@@ -207,7 +208,7 @@
         <div class="cafe-highlight">화요일~토요일 오전 10:00 ~ 오후 05:00 무료 개방</div>
       </article>
 
-      <article class="bento-card">
+      <article class="bento-card" id="bulletin">
         <div class="card-kicker">BULLETIN &amp; CONTACT</div>
         <h2>주간 소식 및 오시는 길</h2>
         <div class="info-lines">

@@ -311,7 +311,11 @@ def _tokenize_ko_en(text: str) -> List[str]:
     raw_tokens = re.findall(r"[가-힣]{2,10}|[A-Za-z]{3,15}", core)
     tokens: List[str] = []
     for tok in raw_tokens:
-        norm = KO_PARTICLE_SUFFIX_RE.sub("", tok) if re.match(r"^[가-힣]+$", tok) else tok.lower()
+        if re.match(r"^[가-힣]+$", tok):
+            stripped = KO_PARTICLE_SUFFIX_RE.sub("", tok)
+            norm = stripped if len(stripped) >= 2 else tok
+        else:
+            norm = tok.lower()
         if len(norm) >= 2 and norm not in CTFIDF_STOPWORDS:
             tokens.append(norm)
     return tokens
@@ -414,9 +418,21 @@ def classify_cross_source_signals(
 
 
 def load_watermark(path: Path) -> Dict[str, Any]:
+    default_wm: Dict[str, Any] = {
+        "last_baseline_season": None,
+        "last_pulse_iso": None,
+        "mhdata_max_wr_id": {},
+        "seen_news_hashes": [],
+    }
     if not path.exists():
-        return {"last_baseline_season": None, "last_pulse_iso": None, "mhdata_max_wr_id": {}, "seen_news_hashes": []}
-    return json.loads(path.read_text(encoding="utf-8"))
+        return default_wm
+    try:
+        loaded = json.loads(path.read_text(encoding="utf-8"))
+        if not isinstance(loaded, dict):
+            return default_wm
+        return {**default_wm, **loaded}
+    except (OSError, json.JSONDecodeError):
+        return default_wm
 
 
 def save_watermark(path: Path, data: Dict[str, Any]) -> None:
@@ -465,8 +481,16 @@ def check_staleness(snapshot_path: Path, baseline_max_days: int = 105, weekly_ma
     meta = parse_snapshot_metadata(snapshot_path)
     baseline_date_str = meta["last_baseline_refresh"] or meta["last_updated"]
     pulse_date_str = meta["last_pulse_check"] or meta["last_updated"]
-    baseline_age = (today - date.fromisoformat(baseline_date_str)).days if baseline_date_str else None
-    pulse_age = (today - date.fromisoformat(pulse_date_str)).days if pulse_date_str else None
+    def _safe_age_days(iso_str: Optional[str]) -> Optional[int]:
+        if not iso_str:
+            return None
+        try:
+            return (today - date.fromisoformat(iso_str)).days
+        except ValueError:
+            return None
+
+    baseline_age = _safe_age_days(baseline_date_str)
+    pulse_age = _safe_age_days(pulse_date_str)
     season_mismatch = bool(meta["baseline_season"] and meta["baseline_season"] != expected_season)
     baseline_stale = baseline_age is None or baseline_age > baseline_max_days or season_mismatch
     pulse_stale = pulse_age is None or pulse_age >= weekly_max_days

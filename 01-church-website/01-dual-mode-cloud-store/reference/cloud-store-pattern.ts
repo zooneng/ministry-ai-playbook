@@ -1,9 +1,9 @@
 const UPLOAD_BUCKET_NAME = "church-uploads";
-const SERVER_AUTH_EMAIL =
-  process.env.SUPABASE_SERVER_EMAIL?.trim() ||
-  "server-admin@example-church.internal";
+const DEFAULT_SERVER_AUTH_EMAIL = "server-admin@example-church.internal";
+const CLOUD_FETCH_TIMEOUT_MS = 8000;
 
 interface SupabaseAuthCache {
+  readonly url: string;
   readonly accessToken: string;
   readonly expiresAtMs: number;
 }
@@ -21,6 +21,7 @@ type SupabaseConfig =
       readonly mode: "server_user";
       readonly url: string;
       readonly anonKey: string;
+      readonly serverEmail: string;
       readonly serverSecret: string;
     };
 
@@ -42,8 +43,11 @@ function getSupabaseConfig(): SupabaseConfig | null {
 
   const anonKey = cleanEnvValue(process.env.SUPABASE_ANON_KEY);
   const serverSecret = cleanEnvValue(process.env.SUPABASE_SERVER_SECRET);
+  const serverEmail =
+    cleanEnvValue(process.env.SUPABASE_SERVER_EMAIL) ||
+    DEFAULT_SERVER_AUTH_EMAIL;
   if (anonKey && serverSecret) {
-    return { mode: "server_user", url, anonKey, serverSecret };
+    return { mode: "server_user", url, anonKey, serverEmail, serverSecret };
   }
 
   return null;
@@ -64,7 +68,11 @@ async function resolveSupabaseAuthHeaders(
   }
 
   const now = Date.now();
-  if (cachedServerAuth && cachedServerAuth.expiresAtMs - now > 120_000) {
+  if (
+    cachedServerAuth &&
+    cachedServerAuth.url === cfg.url &&
+    cachedServerAuth.expiresAtMs - now > 120_000
+  ) {
     return {
       apikey: cfg.anonKey,
       Authorization: `Bearer ${cachedServerAuth.accessToken}`,
@@ -82,10 +90,11 @@ async function resolveSupabaseAuthHeaders(
             "Content-Type": "application/json",
           },
           body: JSON.stringify({
-            email: SERVER_AUTH_EMAIL,
+            email: cfg.serverEmail,
             password: cfg.serverSecret,
           }),
           cache: "no-store",
+          signal: AbortSignal.timeout(CLOUD_FETCH_TIMEOUT_MS),
         }
       );
 
@@ -109,6 +118,7 @@ async function resolveSupabaseAuthHeaders(
           ? payload.expires_in
           : 3600;
       cachedServerAuth = {
+        url: cfg.url,
         accessToken: payload.access_token,
         expiresAtMs: Date.now() + ttlSec * 1000,
       };
@@ -142,6 +152,7 @@ export async function readCloudJson<T>(
     method: "GET",
     headers: authHeaders,
     cache: "no-store",
+    signal: AbortSignal.timeout(CLOUD_FETCH_TIMEOUT_MS),
   });
 
   if (!response.ok) {
@@ -184,6 +195,7 @@ export async function writeCloudJson(
         updated_at: new Date().toISOString(),
       },
     ]),
+    signal: AbortSignal.timeout(CLOUD_FETCH_TIMEOUT_MS),
   });
 
   if (!response.ok) {
